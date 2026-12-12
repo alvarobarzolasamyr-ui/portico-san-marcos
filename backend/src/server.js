@@ -9,7 +9,7 @@ const authRoutes = require('./routes/authRoutes');
 const app = express();
 
 app.use(cors());
-app.use(express.json({ limit: '8mb' }));
+app.use(express.json({ limit: '20mb' }));
 
 // =========================================================================
 // CATÁLOGO DE PRECIOS Y ENLACES PRIVADOS OFICIALES EN SERVIDOR (ANTI-TAMPERING)
@@ -103,6 +103,42 @@ const inicializarBaseDeDatos = async () => {
         instructor VARCHAR(150) DEFAULT 'Staff Académico',
         enlaceSede TEXT,
         estado VARCHAR(20) DEFAULT 'activo'
+      )
+    `);
+
+    // Auto-migración segura para tablas catalogo_cursos creadas previamente por migrar_catalogo.js sin estas columnas
+    const columnasExtraCatalogo = [
+      { nombre: 'tipo', definicion: "VARCHAR(50) DEFAULT 'Virtual'" },
+      { nombre: 'horario', definicion: "VARCHAR(100) DEFAULT 'Por definir'" },
+      { nombre: 'instructor', definicion: "VARCHAR(150) DEFAULT 'Staff Académico'" },
+      { nombre: 'enlaceSede', definicion: 'TEXT' },
+      { nombre: 'estado', definicion: "VARCHAR(20) DEFAULT 'activo'" }
+    ];
+    for (const col of columnasExtraCatalogo) {
+      try {
+        const [existe] = await db.query('SHOW COLUMNS FROM catalogo_cursos LIKE ?', [col.nombre]);
+        if (!existe || existe.length === 0) {
+          await db.query(`ALTER TABLE catalogo_cursos ADD COLUMN ${col.nombre} ${col.definicion}`);
+        }
+      } catch (colErr) {
+        console.error(`Aviso al verificar columna ${col.nombre}:`, colErr.message);
+      }
+    }
+
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS biblioteca_libros (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        titulo VARCHAR(255) NOT NULL,
+        autor VARCHAR(150) NOT NULL,
+        categoria VARCHAR(80) DEFAULT 'mecatronica',
+        modulo VARCHAR(150) DEFAULT 'Biblioteca Digital',
+        descripcion TEXT,
+        portada MEDIUMTEXT,
+        pdf_url TEXT,
+        pdf_data LONGTEXT,
+        creado_por VARCHAR(100) DEFAULT 'admin',
+        estado VARCHAR(20) DEFAULT 'activo',
+        fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
 
@@ -218,6 +254,9 @@ app.get('/api/catalogo', async (req, res) => {
 
 app.post('/api/catalogo', async (req, res) => {
   const { titulo, categoria, descripcion, precio, duracion, imagen_url, video_demo_url, temario, tipo, horario, instructor, enlaceSede } = req.body;
+  if (!titulo || String(titulo).trim().length < 3) {
+    return res.status(400).json({ success: false, message: 'El título del curso es obligatorio.' });
+  }
   const temarioJson = JSON.stringify(Array.isArray(temario) ? temario : ['Módulo 1: Introducción']);
   const sql = `
     INSERT INTO catalogo_cursos 
@@ -226,9 +265,9 @@ app.post('/api/catalogo', async (req, res) => {
   `;
 
   try {
-    const precioValidado = Math.max(1, Number(precio) || 100);
+    const precioValidado = Math.max(0, Number(precio) || 100);
     const [result] = await db.query(sql, [
-      titulo,
+      String(titulo).trim(),
       categoria || 'Ingeniería',
       descripcion || '',
       precioValidado,
@@ -249,7 +288,134 @@ app.post('/api/catalogo', async (req, res) => {
 
 app.put('/api/catalogo/:id/estado', async (req, res) => {
   try {
-    await db.query('UPDATE catalogo_cursos SET estado = ? WHERE id = ?', [req.body.estado, req.params.id]);
+    const estado = req.body.estado === 'inactivo' ? 'inactivo' : 'activo';
+    await db.query('UPDATE catalogo_cursos SET estado = ? WHERE id = ?', [estado, Number(req.params.id)]);
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ success: false });
+  }
+});
+
+app.delete('/api/catalogo/:id', async (req, res) => {
+  try {
+    await db.query('DELETE FROM catalogo_cursos WHERE id = ?', [Number(req.params.id)]);
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ success: false });
+  }
+});
+
+// =========================================================================
+// RUTAS DE BIBLIOTECA VIRTUAL (LIBROS PDF PARA ADMIN Y DOCENTES)
+// =========================================================================
+const esUrlSeguraServidor = (url) => {
+  if (!url || typeof url !== 'string') return false;
+  const limpia = url.trim();
+  if (!limpia) return false;
+  if (limpia.startsWith('/')) return true;
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(limpia)) return true;
+  try {
+    const parsed = new URL(limpia);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+};
+
+app.get('/api/libros', async (req, res) => {
+  try {
+    const [results] = await db.query(
+      'SELECT id, titulo, autor, categoria, modulo, descripcion, portada, pdf_url, (pdf_data IS NOT NULL AND LENGTH(pdf_data) > 0) AS tiene_pdf_interno, creado_por, estado FROM biblioteca_libros WHERE estado = ? ORDER BY id ASC',
+      ['activo']
+    );
+    const libros = (results || []).map((l) => ({
+      id: l.id,
+      titulo: l.titulo,
+      autor: l.autor,
+      categoria: l.categoria || 'mecatronica',
+      modulo: l.modulo || 'Biblioteca Digital',
+      descripcion: l.descripcion || '',
+      portada: l.portada || 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=600&auto=format&fit=crop',
+      pdfUrl: l.pdf_url || (l.tiene_pdf_interno ? `/api/libros/${l.id}/pdf` : ''),
+      creadoPor: l.creado_por || '',
+      esPersonalizado: true
+    }));
+    res.json(libros);
+  } catch (err) {
+    res.status(500).json([]);
+  }
+});
+
+app.post('/api/libros', async (req, res) => {
+  try {
+    const { titulo, autor, categoria, modulo, descripcion, portada, pdfUrl, pdfData, creado_por } = req.body;
+    if (!titulo || String(titulo).trim().length < 3 || !autor || String(autor).trim().length < 2) {
+      return res.status(400).json({ success: false, message: 'Título y autor son obligatorios.' });
+    }
+
+    const pdfUrlLimpia = pdfUrl && esUrlSeguraServidor(pdfUrl) ? String(pdfUrl).trim() : '';
+    let pdfBase64Limpio = null;
+
+    if (pdfData && typeof pdfData === 'string') {
+      const rawBase64 = pdfData.includes(',') ? pdfData.split(',').pop() : pdfData;
+      const bufferPdf = Buffer.from(rawBase64 || '', 'base64');
+      if (bufferPdf.length > 15 * 1024 * 1024) {
+        return res.status(400).json({ success: false, message: 'El archivo PDF excede el límite máximo permitido (15 MB).' });
+      }
+      if (bufferPdf.length < 4 || bufferPdf.slice(0, 4).toString('utf8') !== '%PDF') {
+        return res.status(400).json({ success: false, message: 'El archivo subido no corresponde a un PDF auténtico.' });
+      }
+      pdfBase64Limpio = rawBase64;
+    }
+
+    if (!pdfUrlLimpia && !pdfBase64Limpio) {
+      return res.status(400).json({ success: false, message: 'Debes adjuntar un archivo PDF válido o una URL segura.' });
+    }
+
+    const portadaSegura = portada && esUrlSeguraServidor(portada)
+      ? String(portada).trim()
+      : 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=600&auto=format&fit=crop';
+
+    const [result] = await db.query(
+      `INSERT INTO biblioteca_libros (titulo, autor, categoria, modulo, descripcion, portada, pdf_url, pdf_data, creado_por, estado)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'activo')`,
+      [
+        String(titulo).trim().slice(0, 250),
+        String(autor).trim().slice(0, 145),
+        String(categoria || 'mecatronica').trim().slice(0, 75),
+        String(modulo || 'Biblioteca Digital').trim().slice(0, 145),
+        String(descripcion || '').trim(),
+        portadaSegura,
+        pdfUrlLimpia || null,
+        pdfBase64Limpio,
+        String(creado_por || 'docente').trim().slice(0, 95)
+      ]
+    );
+
+    res.json({ success: true, id: result.insertId });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.get('/api/libros/:id/pdf', async (req, res) => {
+  try {
+    const [rows] = await db.query('SELECT titulo, pdf_data FROM biblioteca_libros WHERE id = ?', [Number(req.params.id)]);
+    if (!rows || rows.length === 0 || !rows[0].pdf_data) {
+      return res.status(404).send('PDF no encontrado.');
+    }
+    const buffer = Buffer.from(rows[0].pdf_data, 'base64');
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'inline; filename="libro.pdf"');
+    res.send(buffer);
+  } catch (err) {
+    res.status(500).send('Error al servir el PDF.');
+  }
+});
+
+app.delete('/api/libros/:id', async (req, res) => {
+  try {
+    await db.query('DELETE FROM biblioteca_libros WHERE id = ?', [Number(req.params.id)]);
     res.json({ success: true });
   } catch (err) {
     res.status(500).json({ success: false });
@@ -408,7 +574,19 @@ app.post('/api/seguridad/enlace-pdf-temporal', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Usuario y libro requeridos.' });
     }
 
-    const libro = LIBROS_OFICIALES_SERVIDOR[Number(libro_id)];
+    let libro = LIBROS_OFICIALES_SERVIDOR[Number(libro_id)];
+    if (!libro) {
+      const [rowsLibro] = await db.query(
+        'SELECT id, titulo, pdf_url, (pdf_data IS NOT NULL AND LENGTH(pdf_data) > 0) AS tiene_pdf_interno FROM biblioteca_libros WHERE id = ?',
+        [Number(libro_id)]
+      );
+      if (rowsLibro && rowsLibro.length > 0) {
+        libro = {
+          titulo: rowsLibro[0].titulo,
+          pdfUrl: rowsLibro[0].pdf_url || (rowsLibro[0].tiene_pdf_interno ? `/api/libros/${rowsLibro[0].id}/pdf` : '')
+        };
+      }
+    }
     if (!libro) {
       return res.status(404).json({ success: false, message: 'Documento PDF no encontrado en servidor.' });
     }

@@ -1,6 +1,29 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 import PdfFlipbook from './components/PdfFlipbook';
+import {
+  STORAGE_KEY_CURSOS_LOCAL,
+  STORAGE_KEY_CURSOS_ESTADOS,
+  STORAGE_KEY_CURSOS_ELIMINADOS,
+  STORAGE_KEY_LIBROS_LOCAL,
+  STORAGE_KEY_LIBROS_ELIMINADOS,
+  DEFAULT_CURSO_IMG,
+  DEFAULT_CURSO_VIDEO_DEMO,
+  DEFAULT_LIBRO_PORTADA,
+  mergeCourses,
+  mergeBooks,
+  normalizeCourse,
+  normalizeBook,
+  validateCourseForm,
+  validateBookForm,
+  readJsonStorage,
+  writeJsonStorage
+} from './utils/catalogoStorage';
+import {
+  guardarPdfEnIndexedDB,
+  obtenerPdfDeIndexedDB,
+  eliminarPdfDeIndexedDB
+} from './utils/pdfIndexedDb';
 
 const API_BASE = 'https://portico-san-marcos.onrender.com/api';
 const WHATSAPP_NUMERO = '51967107035';
@@ -372,6 +395,50 @@ const CATALOGO_INICIAL = [
   }
 ];
 
+const EJEMPLOS_LIBROS_SILABO_BASE = [
+  {
+    id: 5,
+    titulo: 'Fundamentos de Robótica y Automatización',
+    modulo: 'Sistemas de Control y PLC',
+    autor: 'Ing. Fabrizio Barzola',
+    categoria: 'mecatronica',
+    descripcion: 'Libro base del sílabo para el modelado cinemático Denavit-Hartenberg, diseño de sistemas neumáticos, control de actuadores y programación lógica.',
+    portada: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=600&auto=format&fit=crop',
+    archivoPdf: '/guia_esp32.pdf',
+    pdfUrl: '/guia_esp32.pdf'
+  },
+  {
+    id: 6,
+    titulo: 'Diseño Mecatrónico en CAD y Análisis FEA',
+    modulo: 'Modelado 3D y Ensamblajes',
+    autor: 'Ing. Luis Alvarado',
+    categoria: 'ingenieria',
+    descripcion: 'Guía técnica alineada al sílabo de diseño de transmisiones, cajas reductoras, tolerancias geométricas (GD&T) y cálculo de esfuerzos de Von Mises.',
+    portada: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=600&auto=format&fit=crop',
+    archivoPdf: '/neumatica_iso1219.pdf',
+    pdfUrl: '/neumatica_iso1219.pdf'
+  },
+  {
+    id: 7,
+    titulo: 'Programación Aplicada a la Ingeniería',
+    modulo: 'Python y C++ Orientado a Objetos',
+    autor: 'Dra. María Fernández',
+    categoria: 'programacion',
+    descripcion: 'Texto del sílabo para procesamiento de señales, vectorización de datos con NumPy y algoritmos de control en C++ para microcontroladores.',
+    portada: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop',
+    archivoPdf: '/manual_plc.pdf',
+    pdfUrl: '/manual_plc.pdf'
+  }
+];
+
+const LIBROS_BASE_SISTEMA = [
+  { id: 1, titulo: 'Manual de Automatización e Industria 4.0 con TIA Portal', autor: 'Ing. Carlos Mendoza', categoria: 'ingenieria', portada: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=600&auto=format&fit=crop', pdfUrl: '/manual_plc.pdf' },
+  { id: 2, titulo: 'Arquitectura Limpia y Microservicios con Node.js', autor: 'Dr. Roberto Gómez', categoria: 'programacion', portada: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600&auto=format&fit=crop', pdfUrl: '/node_microservicios.pdf' },
+  { id: 3, titulo: 'Guía Práctica de Robótica e IoT con ESP32', autor: 'Ing. Fabrizio Barzola', categoria: 'mecatronica', portada: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=600&auto=format&fit=crop', pdfUrl: '/guia_esp32.pdf' },
+  { id: 4, titulo: 'Fundamentos de Neumática e Hidráulica ISO 1219', autor: 'Ing. Luis Alvarado', categoria: 'mecatronica', portada: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=600&auto=format&fit=crop', pdfUrl: '/neumatica_iso1219.pdf' },
+  ...EJEMPLOS_LIBROS_SILABO_BASE
+];
+
 export default function App() {
   // ESTADOS DE SESIÓN Y CATÁLOGO
   const [sesionIniciada, setSesionIniciada] = useState(() => localStorage.getItem('sesionIniciada') === 'true');
@@ -380,7 +447,21 @@ export default function App() {
   const [rolUsuario, setRolUsuario] = useState(() => localStorage.getItem('rolUsuario') || '');
   const [sesionToken, setSesionToken] = useState(() => localStorage.getItem('sesionToken') || '');
   const [dispositivoActual, setDispositivoActual] = useState(() => localStorage.getItem('dispositivoActual') || 'Navegador Autorizado');
-  const [cursosCatalogo, setCursosCatalogo] = useState(CATALOGO_INICIAL);
+  const [cursosCatalogo, setCursosCatalogo] = useState(() =>
+    mergeCourses({
+      baseCourses: CATALOGO_INICIAL,
+      localCourses: readJsonStorage(STORAGE_KEY_CURSOS_LOCAL, []),
+      statusOverrides: readJsonStorage(STORAGE_KEY_CURSOS_ESTADOS, {}),
+      deletedIds: readJsonStorage(STORAGE_KEY_CURSOS_ELIMINADOS, [])
+    })
+  );
+  const [librosBiblioteca, setLibrosBiblioteca] = useState(() =>
+    mergeBooks({
+      baseBooks: LIBROS_BASE_SISTEMA,
+      localBooks: readJsonStorage(STORAGE_KEY_LIBROS_LOCAL, []),
+      deletedIds: readJsonStorage(STORAGE_KEY_LIBROS_ELIMINADOS, [])
+    })
+  );
 
   // ESTADOS DE LA TIENDA Y CARRITO
   const [catTiendaActiva, setCatTiendaActiva] = useState('Todos');
@@ -537,6 +618,9 @@ export default function App() {
 
   // ESTADOS DE CREACIÓN DE CURSOS (ADMIN Y DOCENTES)
   const [modalNuevoCurso, setModalNuevoCurso] = useState(false);
+  const [guardandoCurso, setGuardandoCurso] = useState(false);
+  const [errorCursoForm, setErrorCursoForm] = useState('');
+  const [notificacionCatalogo, setNotificacionCatalogo] = useState('');
   const [nuevoCursoForm, setNuevoCursoForm] = useState({
     titulo: '',
     categoria: 'Robótica',
@@ -550,6 +634,23 @@ export default function App() {
     horario: 'Martes y Jueves - 7:00 PM',
     instructor: 'Ing. Fabrizio Barzola',
     enlaceSede: 'https://zoom.us/j/9876543210'
+  });
+
+  // ESTADOS DE CREACIÓN DE LIBROS PDF (ADMIN Y DOCENTES)
+  const [modalNuevoLibro, setModalNuevoLibro] = useState(false);
+  const [guardandoLibro, setGuardandoLibro] = useState(false);
+  const [errorLibroForm, setErrorLibroForm] = useState('');
+  const [notificacionBiblioteca, setNotificacionBiblioteca] = useState('');
+  const [archivoPdfNuevoLibro, setArchivoPdfNuevoLibro] = useState(null);
+  const [portadaPreviewNuevoLibro, setPortadaPreviewNuevoLibro] = useState('');
+  const [nuevoLibroForm, setNuevoLibroForm] = useState({
+    titulo: '',
+    autor: '',
+    categoria: 'mecatronica',
+    modulo: 'Sistemas de Control y PLC',
+    descripcion: '',
+    portada: '',
+    pdfUrl: ''
   });
 
   // ESTADOS DE MATRÍCULAS
@@ -618,22 +719,73 @@ export default function App() {
   // FUNCIONES DE SINCRONIZACIÓN CON LA BASE DE DATOS Y SEGURIDAD
   // =========================================================================
   const cargarCatalogoDesdeBD = async () => {
+    const localCourses = readJsonStorage(STORAGE_KEY_CURSOS_LOCAL, []);
+    const statusOverrides = readJsonStorage(STORAGE_KEY_CURSOS_ESTADOS, {});
+    const deletedIds = readJsonStorage(STORAGE_KEY_CURSOS_ELIMINADOS, []);
     try {
       const res = await fetch(`${API_BASE}/catalogo`);
-      const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
-        const mapLocal = new Map(CATALOGO_INICIAL.map(c => [c.id, c]));
-        data.forEach(dbCurso => {
-          const base = mapLocal.get(dbCurso.id) || {};
-          mapLocal.set(dbCurso.id, {
-            ...base,
-            ...dbCurso,
-            estado: dbCurso.estado || base.estado || 'activo'
-          });
-        });
-        setCursosCatalogo(Array.from(mapLocal.values()));
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          setCursosCatalogo(
+            mergeCourses({
+              baseCourses: CATALOGO_INICIAL,
+              dbCourses: data,
+              localCourses,
+              statusOverrides,
+              deletedIds
+            })
+          );
+          return;
+        }
       }
     } catch (e) {}
+    setCursosCatalogo(
+      mergeCourses({
+        baseCourses: CATALOGO_INICIAL,
+        dbCourses: [],
+        localCourses,
+        statusOverrides,
+        deletedIds
+      })
+    );
+  };
+
+  const cargarLibrosDesdeBD = async () => {
+    const localBooks = readJsonStorage(STORAGE_KEY_LIBROS_LOCAL, []);
+    const deletedIds = readJsonStorage(STORAGE_KEY_LIBROS_ELIMINADOS, []);
+    try {
+      const res = await fetch(`${API_BASE}/libros`);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const apiOrigin = API_BASE.replace(/\/api\/?$/, '');
+          const normalizedDbBooks = data.map((b) => ({
+            ...b,
+            pdfUrl: typeof b.pdfUrl === 'string' && b.pdfUrl.startsWith('/api/')
+              ? `${apiOrigin}${b.pdfUrl}`
+              : b.pdfUrl
+          }));
+          setLibrosBiblioteca(
+            mergeBooks({
+              baseBooks: LIBROS_BASE_SISTEMA,
+              dbBooks: normalizedDbBooks,
+              localBooks,
+              deletedIds
+            })
+          );
+          return;
+        }
+      }
+    } catch (e) {}
+    setLibrosBiblioteca(
+      mergeBooks({
+        baseBooks: LIBROS_BASE_SISTEMA,
+        dbBooks: [],
+        localBooks,
+        deletedIds
+      })
+    );
   };
 
   const cargarUsuariosDesdeBD = async () => {
@@ -712,6 +864,7 @@ export default function App() {
 
   useEffect(() => {
     cargarCatalogoDesdeBD();
+    cargarLibrosDesdeBD();
   }, []);
 
   useEffect(() => {
@@ -878,6 +1031,21 @@ export default function App() {
   // =========================================================================
   const abrirLibroConEnlaceTemporal = async (libro) => {
     registrarEventoGA4('file_download', { item_name: `Lectura Flipbook 3D: ${libro.titulo}` });
+
+    // Si el libro fue subido localmente como PDF, recuperar sus bytes desde IndexedDB
+    let pdfBytesLocal = null;
+    if (libro.pdfStorageKey) {
+      pdfBytesLocal = await obtenerPdfDeIndexedDB(libro.pdfStorageKey);
+    }
+
+    const abrirVisor = () => {
+      setLibroSeleccionado({
+        pdfUrl: libro.pdfUrl || libro.archivoPdf || '',
+        pdfData: pdfBytesLocal || libro.pdfData || null,
+        titulo: libro.titulo
+      });
+    };
+
     try {
       const res = await fetch(`${API_BASE}/seguridad/enlace-pdf-temporal`, {
         method: 'POST',
@@ -895,12 +1063,10 @@ export default function App() {
           expira: new Date(data.expiraEn).toLocaleTimeString(),
           endpoint: `${API_BASE}/seguridad/descargar-pdf/${data.tokenTemporal}`
         });
-        setLibroSeleccionado(libro.pdfUrl);
-      } else {
-        setLibroSeleccionado(libro.pdfUrl);
       }
+      abrirVisor();
     } catch (err) {
-      setLibroSeleccionado(libro.pdfUrl);
+      abrirVisor();
     }
   };
 
@@ -1024,51 +1190,357 @@ export default function App() {
   };
 
   // =========================================================================
-  // CREACIÓN Y GESTIÓN DE CURSOS (DOCENTES Y ADMIN)
+  // CREACIÓN Y GESTIÓN DE CURSOS (DOCENTES Y ADMIN - PERSISTENCIA REAL FIJA)
   // =========================================================================
   const handleCrearCursoBD = async (e) => {
     e.preventDefault();
+    setErrorCursoForm('');
+    const validacion = validateCourseForm(nuevoCursoForm);
+    if (!validacion.valid) {
+      setErrorCursoForm(validacion.error);
+      return;
+    }
+
+    setGuardandoCurso(true);
     const temarioArray = nuevoCursoForm.temarioTexto
       .split('\n')
       .map(l => l.trim())
       .filter(Boolean);
     const payload = {
       ...nuevoCursoForm,
+      titulo: nuevoCursoForm.titulo.trim(),
+      categoria: nuevoCursoForm.categoria.trim(),
+      descripcion: nuevoCursoForm.descripcion.trim(),
       precio: Number(nuevoCursoForm.precio),
-      temario: temarioArray
+      temario: temarioArray.length > 0 ? temarioArray : ['Módulo 1: Fundamentos', 'Módulo 2: Laboratorio Práctico'],
+      imagen_url: nuevoCursoForm.imagen_url.trim() || DEFAULT_CURSO_IMG,
+      video_demo_url: nuevoCursoForm.video_demo_url.trim() || DEFAULT_CURSO_VIDEO_DEMO,
+      creado_por: usernameActual || 'docente',
+      rol_creador: rolUsuario || 'docente'
     };
+
+    let idAsignado = Date.now();
+    let dbIdServidor = null;
+    let guardadoEnServidor = false;
+
     try {
       const res = await fetch(`${API_BASE}/catalogo`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      const data = await res.json();
-      const nuevoCursoObj = {
-        ...payload,
-        id: data.id || Date.now(),
-        imagen_url: payload.imagen_url || 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80',
-        video_demo_url: payload.video_demo_url || 'https://www.youtube.com/embed/fc_cA62Z1kQ',
-        estado: 'activo'
-      };
-      setCursosCatalogo([...cursosCatalogo, nuevoCursoObj]);
-      setModalNuevoCurso(false);
-      alert('Curso guardado exitosamente en la Base de Datos.');
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.success && data.id) {
+          dbIdServidor = Number(data.id);
+          // Evitar colisión con los 10 cursos base si la tabla en BD inició AUTO_INCREMENT en 1
+          idAsignado = dbIdServidor <= 10 ? 100000 + dbIdServidor : dbIdServidor;
+          guardadoEnServidor = true;
+        }
+      }
     } catch (error) {
-      alert('Error al conectar con el servidor.');
+      // Se fijará localmente aunque el servidor esté reiniciando o sin conexión
     }
+
+    const nuevoCursoObj = normalizeCourse(
+      {
+        ...payload,
+        id: idAsignado,
+        dbId: dbIdServidor || idAsignado,
+        estado: 'activo',
+        esPersonalizado: true,
+        creadoPor: usernameActual || usuarioLogueado || 'docente'
+      },
+      idAsignado
+    );
+
+    // Persistir SIEMPRE en localStorage para que jamás desaparezca al recargar
+    const localesPrevios = readJsonStorage(STORAGE_KEY_CURSOS_LOCAL, []);
+    const localesActualizados = [
+      ...localesPrevios.filter(
+        c => String(c.id) !== String(nuevoCursoObj.id) &&
+          String(c.titulo || '').trim().toLowerCase() !== nuevoCursoObj.titulo.toLowerCase()
+      ),
+      nuevoCursoObj
+    ];
+    writeJsonStorage(STORAGE_KEY_CURSOS_LOCAL, localesActualizados);
+
+    const estadosPrevios = readJsonStorage(STORAGE_KEY_CURSOS_ESTADOS, {});
+    estadosPrevios[String(nuevoCursoObj.id)] = 'activo';
+    writeJsonStorage(STORAGE_KEY_CURSOS_ESTADOS, estadosPrevios);
+
+    const eliminadosPrevios = readJsonStorage(STORAGE_KEY_CURSOS_ELIMINADOS, []);
+    if (eliminadosPrevios.some(id => String(id) === String(nuevoCursoObj.id))) {
+      writeJsonStorage(
+        STORAGE_KEY_CURSOS_ELIMINADOS,
+        eliminadosPrevios.filter(id => String(id) !== String(nuevoCursoObj.id))
+      );
+    }
+
+    setCursosCatalogo(prev =>
+      mergeCourses({
+        baseCourses: prev,
+        localCourses: localesActualizados,
+        statusOverrides: estadosPrevios,
+        deletedIds: readJsonStorage(STORAGE_KEY_CURSOS_ELIMINADOS, [])
+      })
+    );
+
+    // Cambiar automáticamente al filtro correspondiente (Virtual/Presencial) para verlo de inmediato
+    setModalidadFiltro(nuevoCursoObj.tipo.toLowerCase());
+    setBusqueda('');
+    setNuevoCursoForm({
+      titulo: '',
+      categoria: 'Robótica',
+      descripcion: '',
+      precio: '120',
+      duracion: '5 Semanas (20 Horas)',
+      imagen_url: '',
+      video_demo_url: '',
+      temarioTexto: 'Módulo 1: Fundamentos\nMódulo 2: Laboratorio Práctico',
+      tipo: 'Virtual',
+      horario: 'Martes y Jueves - 7:00 PM',
+      instructor: usuarioLogueado || 'Ing. Fabrizio Barzola',
+      enlaceSede: 'https://zoom.us/j/9876543210'
+    });
+    setGuardandoCurso(false);
+    setModalNuevoCurso(false);
+    setNotificacionCatalogo(
+      guardadoEnServidor
+        ? `✓ Curso "${nuevoCursoObj.titulo}" guardado en la Base de Datos y fijado permanentemente.`
+        : `✓ Curso "${nuevoCursoObj.titulo}" fijado permanentemente en el catálogo.`
+    );
+    setTimeout(() => setNotificacionCatalogo(''), 5500);
   };
 
   const handleToggleEstadoCurso = async (curso) => {
     const nuevoEstado = curso.estado === 'inactivo' ? 'activo' : 'inactivo';
-    setCursosCatalogo(cursosCatalogo.map(c => c.id === curso.id ? { ...c, estado: nuevoEstado } : c));
+    const estadosPrevios = readJsonStorage(STORAGE_KEY_CURSOS_ESTADOS, {});
+    estadosPrevios[String(curso.id)] = nuevoEstado;
+    writeJsonStorage(STORAGE_KEY_CURSOS_ESTADOS, estadosPrevios);
+
+    const localesPrevios = readJsonStorage(STORAGE_KEY_CURSOS_LOCAL, []);
+    if (localesPrevios.some(c => String(c.id) === String(curso.id))) {
+      writeJsonStorage(
+        STORAGE_KEY_CURSOS_LOCAL,
+        localesPrevios.map(c => (String(c.id) === String(curso.id) ? { ...c, estado: nuevoEstado } : c))
+      );
+    }
+
+    setCursosCatalogo(prev => prev.map(c => (String(c.id) === String(curso.id) ? { ...c, estado: nuevoEstado } : c)));
+    const targetDbId = curso.dbId || curso.id;
     try {
-      await fetch(`${API_BASE}/catalogo/${curso.id}/estado`, {
+      await fetch(`${API_BASE}/catalogo/${targetDbId}/estado`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ estado: nuevoEstado })
       });
-    } catch (error) {}
+    } catch {
+      // Estado ya respaldado en localStorage
+    }
+  };
+
+  const handleEliminarCursoPersonalizado = async (curso) => {
+    const localesPrevios = readJsonStorage(STORAGE_KEY_CURSOS_LOCAL, []);
+    writeJsonStorage(
+      STORAGE_KEY_CURSOS_LOCAL,
+      localesPrevios.filter(c => String(c.id) !== String(curso.id))
+    );
+    const eliminadosPrevios = readJsonStorage(STORAGE_KEY_CURSOS_ELIMINADOS, []);
+    const idsAEliminar = [curso.id, ...(curso.dbId ? [curso.dbId] : [])];
+    const nuevosEliminados = [...eliminadosPrevios];
+    idsAEliminar.forEach((idVal) => {
+      if (!nuevosEliminados.some(id => String(id) === String(idVal))) {
+        nuevosEliminados.push(idVal);
+      }
+    });
+    writeJsonStorage(STORAGE_KEY_CURSOS_ELIMINADOS, nuevosEliminados);
+    setCursosCatalogo(prev => prev.filter(c => String(c.id) !== String(curso.id)));
+    const targetDbId = curso.dbId || curso.id;
+    try {
+      await fetch(`${API_BASE}/catalogo/${targetDbId}`, { method: 'DELETE' });
+    } catch {
+      // Eliminación ya respaldada en localStorage
+    }
+  };
+
+  // =========================================================================
+  // CREACIÓN Y GESTIÓN DE LIBROS PDF (DOCENTES Y ADMIN - COMPATIBLE CON CELULAR)
+  // =========================================================================
+  const handleSeleccionarPortadaLibro = (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setErrorLibroForm('La portada debe ser una imagen (.jpg, .png o .webp).');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setPortadaPreviewNuevoLibro(reader.result);
+        setNuevoLibroForm(prev => ({ ...prev, portada: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleCrearLibroBD = async (e) => {
+    e.preventDefault();
+    setErrorLibroForm('');
+    const validacion = validateBookForm({
+      titulo: nuevoLibroForm.titulo,
+      autor: nuevoLibroForm.autor,
+      pdfUrl: nuevoLibroForm.pdfUrl,
+      pdfFile: archivoPdfNuevoLibro,
+      portada: nuevoLibroForm.portada
+    });
+    if (!validacion.valid) {
+      setErrorLibroForm(validacion.error);
+      return;
+    }
+
+    setGuardandoLibro(true);
+    let nuevoId = Date.now();
+    let pdfStorageKey = '';
+    let pdfDataParaServidor = '';
+    const pdfUrlFinal = nuevoLibroForm.pdfUrl.trim();
+
+    try {
+      if (archivoPdfNuevoLibro) {
+        pdfStorageKey = `pdf_libro_${nuevoId}`;
+        const arrayBuffer = await archivoPdfNuevoLibro.arrayBuffer();
+        await guardarPdfEnIndexedDB(pdfStorageKey, arrayBuffer);
+
+        // Si el PDF pesa hasta 10 MB, enviarlo también en Base64 al backend para compartirlo con otros dispositivos
+        if (archivoPdfNuevoLibro.size <= 10 * 1024 * 1024) {
+          pdfDataParaServidor = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+            reader.onerror = () => resolve('');
+            reader.readAsDataURL(archivoPdfNuevoLibro);
+          });
+        }
+      }
+
+      const payloadLibro = {
+        titulo: nuevoLibroForm.titulo.trim(),
+        autor: nuevoLibroForm.autor.trim(),
+        categoria: nuevoLibroForm.categoria.trim() || 'mecatronica',
+        modulo: nuevoLibroForm.modulo.trim() || nuevoLibroForm.categoria.trim() || 'Biblioteca Digital',
+        descripcion: nuevoLibroForm.descripcion.trim() || 'Material bibliográfico técnico en formato PDF interactivo compatible con PC y celular.',
+        portada: nuevoLibroForm.portada.trim() || DEFAULT_LIBRO_PORTADA,
+        pdfUrl: pdfUrlFinal,
+        pdfData: pdfDataParaServidor,
+        creado_por: usernameActual || 'docente',
+        rol_creador: rolUsuario || 'docente'
+      };
+
+      let guardadoEnServidor = false;
+      let dbIdLibro = null;
+      try {
+        const res = await fetch(`${API_BASE}/libros`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payloadLibro)
+        });
+        const data = await res.json();
+        if (res.ok && data && data.success && data.id) {
+          dbIdLibro = Number(data.id);
+          nuevoId = LIBROS_BASE_SISTEMA.some(b => Number(b.id) === dbIdLibro)
+            ? 200000 + dbIdLibro
+            : dbIdLibro;
+          guardadoEnServidor = true;
+        }
+      } catch {
+        // Persistirá localmente en localStorage + IndexedDB
+      }
+
+      const nuevoLibroObj = normalizeBook(
+        {
+          id: nuevoId,
+          dbId: dbIdLibro || undefined,
+          titulo: payloadLibro.titulo,
+          autor: payloadLibro.autor,
+          categoria: payloadLibro.categoria,
+          modulo: payloadLibro.modulo,
+          descripcion: payloadLibro.descripcion,
+          portada: payloadLibro.portada,
+          pdfUrl: pdfUrlFinal || (guardadoEnServidor && dbIdLibro ? `${API_BASE}/libros/${dbIdLibro}/pdf` : ''),
+          pdfStorageKey,
+          esPersonalizado: true,
+          creadoPor: usernameActual || usuarioLogueado || 'docente'
+        },
+        nuevoId
+      );
+
+      const librosLocalesPrevios = readJsonStorage(STORAGE_KEY_LIBROS_LOCAL, []);
+      const librosLocalesActualizados = [
+        ...librosLocalesPrevios.filter(
+          l => String(l.id) !== String(nuevoLibroObj.id) &&
+            String(l.titulo || '').trim().toLowerCase() !== nuevoLibroObj.titulo.toLowerCase()
+        ),
+        nuevoLibroObj
+      ];
+      writeJsonStorage(STORAGE_KEY_LIBROS_LOCAL, librosLocalesActualizados);
+
+      setLibrosBiblioteca(prev =>
+        mergeBooks({
+          baseBooks: prev,
+          localBooks: librosLocalesActualizados,
+          deletedIds: readJsonStorage(STORAGE_KEY_LIBROS_ELIMINADOS, [])
+        })
+      );
+
+      setNuevoLibroForm({
+        titulo: '',
+        autor: usuarioLogueado || '',
+        categoria: 'mecatronica',
+        modulo: 'Sistemas de Control y PLC',
+        descripcion: '',
+        portada: '',
+        pdfUrl: ''
+      });
+      setArchivoPdfNuevoLibro(null);
+      setPortadaPreviewNuevoLibro('');
+      setModalNuevoLibro(false);
+      setNotificacionBiblioteca(
+        guardadoEnServidor
+          ? `✓ Libro "${nuevoLibroObj.titulo}" agregado y listo para leer en PDF (PC y Celular).`
+          : `✓ Libro "${nuevoLibroObj.titulo}" fijado en Biblioteca Virtual y listo para leer en PDF (PC y Celular).`
+      );
+      setTimeout(() => setNotificacionBiblioteca(''), 5500);
+    } catch {
+      setErrorLibroForm('No se pudo procesar el archivo PDF seleccionado.');
+    } finally {
+      setGuardandoLibro(false);
+    }
+  };
+
+  const handleEliminarLibroPersonalizado = async (libro) => {
+    const localesPrevios = readJsonStorage(STORAGE_KEY_LIBROS_LOCAL, []);
+    writeJsonStorage(
+      STORAGE_KEY_LIBROS_LOCAL,
+      localesPrevios.filter(l => String(l.id) !== String(libro.id))
+    );
+    const eliminadosPrevios = readJsonStorage(STORAGE_KEY_LIBROS_ELIMINADOS, []);
+    const idsAEliminar = [libro.id, ...(libro.dbId ? [libro.dbId] : [])];
+    const nuevosEliminados = [...eliminadosPrevios];
+    idsAEliminar.forEach((idVal) => {
+      if (!nuevosEliminados.some(id => String(id) === String(idVal))) {
+        nuevosEliminados.push(idVal);
+      }
+    });
+    writeJsonStorage(STORAGE_KEY_LIBROS_ELIMINADOS, nuevosEliminados);
+    if (libro.pdfStorageKey) {
+      await eliminarPdfDeIndexedDB(libro.pdfStorageKey);
+    }
+    setLibrosBiblioteca(prev => prev.filter(l => String(l.id) !== String(libro.id)));
+    const targetDbId = libro.dbId || libro.id;
+    try {
+      await fetch(`${API_BASE}/libros/${targetDbId}`, { method: 'DELETE' });
+    } catch {
+      // Eliminación ya respaldada localmente
+    }
   };
 
   // =========================================================================
@@ -1454,50 +1926,13 @@ export default function App() {
   const [laboratorioSeleccionado, setLaboratorioSeleccionado] = useState(null);
   const [libroSeleccionado, setLibroSeleccionado] = useState(null);
 
-  // 3 EJEMPLOS DE LIBROS SEGÚN LOS SÍLABOS DEL ÁREA
+  // Libros del sílabo (incluye también libros personalizados agregados por Admin o Docentes)
   const ejemplosLibrosSilabo = [
-    {
-      id: 5,
-      titulo: 'Fundamentos de Robótica y Automatización',
-      modulo: 'Sistemas de Control y PLC',
-      autor: 'Ing. Fabrizio Barzola',
-      categoria: 'mecatronica',
-      descripcion: 'Libro base del sílabo para el modelado cinemático Denavit-Hartenberg, diseño de sistemas neumáticos, control de actuadores y programación lógica.',
-      portada: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=600&auto=format&fit=crop',
-      archivoPdf: '/guia_esp32.pdf',
-      pdfUrl: '/guia_esp32.pdf'
-    },
-    {
-      id: 6,
-      titulo: 'Diseño Mecatrónico en CAD y Análisis FEA',
-      modulo: 'Modelado 3D y Ensamblajes',
-      autor: 'Ing. Luis Alvarado',
-      categoria: 'ingenieria',
-      descripcion: 'Guía técnica alineada al sílabo de diseño de transmisiones, cajas reductoras, tolerancias geométricas (GD&T) y cálculo de esfuerzos de Von Mises.',
-      portada: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=600&auto=format&fit=crop',
-      archivoPdf: '/neumatica_iso1219.pdf',
-      pdfUrl: '/neumatica_iso1219.pdf'
-    },
-    {
-      id: 7,
-      titulo: 'Programación Aplicada a la Ingeniería',
-      modulo: 'Python y C++ Orientado a Objetos',
-      autor: 'Dra. María Fernández',
-      categoria: 'programacion',
-      descripcion: 'Texto del sílabo para procesamiento de señales, vectorización de datos con NumPy y algoritmos de control en C++ para microcontroladores.',
-      portada: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop',
-      archivoPdf: '/manual_plc.pdf',
-      pdfUrl: '/manual_plc.pdf'
-    }
+    ...EJEMPLOS_LIBROS_SILABO_BASE,
+    ...librosBiblioteca.filter(l => l.esPersonalizado)
   ];
 
-  const listaLibros = [
-    { id: 1, titulo: 'Manual de Automatización e Industria 4.0 con TIA Portal', autor: 'Ing. Carlos Mendoza', categoria: 'ingenieria', portada: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=600&auto=format&fit=crop', pdfUrl: '/manual_plc.pdf' },
-    { id: 2, titulo: 'Arquitectura Limpia y Microservicios con Node.js', autor: 'Dr. Roberto Gómez', categoria: 'programacion', portada: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600&auto=format&fit=crop', pdfUrl: '/node_microservicios.pdf' },
-    { id: 3, titulo: 'Guía Práctica de Robótica e IoT con ESP32', autor: 'Ing. Fabrizio Barzola', categoria: 'mecatronica', portada: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=600&auto=format&fit=crop', pdfUrl: '/guia_esp32.pdf' },
-    { id: 4, titulo: 'Fundamentos de Neumática e Hidráulica ISO 1219', autor: 'Ing. Luis Alvarado', categoria: 'mecatronica', portada: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=600&auto=format&fit=crop', pdfUrl: '/neumatica_iso1219.pdf' },
-    ...ejemplosLibrosSilabo
-  ];
+  const listaLibros = librosBiblioteca;
 
   const docentesDestacados = [
     { id: 1, nombre: 'Ing. Fabrizio Barzola', especialidad: 'Especialista en Robótica, ESP32 y Microcontroladores', sede: 'Sede San Miguel - Av. Federico Gallese 370', foto: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop' },
@@ -1853,7 +2288,14 @@ export default function App() {
             </div>
           </div>
         )}
-        {libroSeleccionado && <PdfFlipbook pdfUrl={libroSeleccionado} alCerrar={() => setLibroSeleccionado(null)} />}
+        {libroSeleccionado && (
+          <PdfFlipbook
+            pdfUrl={typeof libroSeleccionado === 'string' ? libroSeleccionado : libroSeleccionado.pdfUrl}
+            pdfData={typeof libroSeleccionado === 'object' ? libroSeleccionado.pdfData : null}
+            tituloLibro={typeof libroSeleccionado === 'object' ? libroSeleccionado.titulo : ''}
+            alCerrar={() => setLibroSeleccionado(null)}
+          />
+        )}
         {renderModalPrivacidad()}
         {renderModalArchivoTecnico()}
       </div>
@@ -2281,11 +2723,18 @@ export default function App() {
             <div style={{ marginBottom: '20px', borderBottom: '2px solid #cbd5e1', paddingBottom: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
               <h2 style={{ fontSize: '22px', color: '#0f172a', margin: 0, fontWeight: '800' }}>{puedeGestionarCursos ? 'ADMINISTRACIÓN DE CURSOS' : 'MIS CLASES & LABORATORIOS'}</h2>
               {puedeGestionarCursos && (
-                <button onClick={() => setModalNuevoCurso(true)} style={{ background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', border: 'none', padding: '10px 18px', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)' }}>
+                <button onClick={() => { setErrorCursoForm(''); setModalNuevoCurso(true); }} style={{ background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', border: 'none', padding: '10px 18px', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)' }}>
                   + Añadir Nuevo Curso
                 </button>
               )}
             </div>
+
+            {notificacionCatalogo && (
+              <div role="status" style={{ marginBottom: '16px', padding: '12px 16px', borderRadius: '10px', background: '#dcfce7', color: '#166534', border: '1px solid #86efac', fontWeight: 'bold', fontSize: '13px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>{notificacionCatalogo}</span>
+                <button type="button" onClick={() => setNotificacionCatalogo('')} aria-label="Cerrar aviso" style={{ background: 'none', border: 'none', color: '#166534', cursor: 'pointer', fontWeight: 'bold' }}>✕</button>
+              </div>
+            )}
 
             {/* BARRA DE FILTROS VIRTUAL / PRESENCIAL */}
             <div style={{ background: '#fff', padding: '16px', borderRadius: '14px', border: '1px solid #cbd5e1', marginBottom: '25px', boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)' }}>
@@ -2369,9 +2818,22 @@ export default function App() {
 
                       {/* HABILITAR / DESHABILITAR CURSO PARA DOCENTES Y ADMIN */}
                       {puedeGestionarCursos && (
-                        <button onClick={() => handleToggleEstadoCurso(item)} style={{ width: '100%', padding: '8px', marginTop: '10px', borderRadius: '6px', border: 'none', fontWeight: 'bold', fontSize: '12px', cursor: 'pointer', background: estaInactivo ? '#dcfce7' : '#fee2e2', color: estaInactivo ? '#166534' : '#991b1b' }}>
-                          {estaInactivo ? '✓ Habilitar Curso en Tienda' : '✕ Deshabilitar Curso'}
-                        </button>
+                        <div style={{ display: 'flex', gap: '6px', marginTop: '10px' }}>
+                          <button onClick={() => handleToggleEstadoCurso(item)} style={{ flex: 1, padding: '8px', borderRadius: '6px', border: 'none', fontWeight: 'bold', fontSize: '12px', cursor: 'pointer', background: estaInactivo ? '#dcfce7' : '#fee2e2', color: estaInactivo ? '#166534' : '#991b1b' }}>
+                            {estaInactivo ? '✓ Habilitar Curso en Tienda' : '✕ Deshabilitar Curso'}
+                          </button>
+                          {item.esPersonalizado && (
+                            <button
+                              type="button"
+                              onClick={() => handleEliminarCursoPersonalizado(item)}
+                              aria-label={`Eliminar curso ${item.titulo}`}
+                              title="Eliminar curso agregado"
+                              style={{ padding: '8px 10px', borderRadius: '6px', border: '1px solid #fecaca', fontWeight: 'bold', fontSize: '12px', cursor: 'pointer', background: '#fff1f2', color: '#be123c' }}
+                            >
+                              🗑️
+                            </button>
+                          )}
+                        </div>
                       )}
                     </div>
                   </div>
@@ -2407,9 +2869,31 @@ export default function App() {
         {/* SECCIÓN 4: BIBLIOTECA VIRTUAL FLIPBOOK 3D (INTERFAZ ACADÉMICA LIMPIA) */}
         <div ref={seccionBibliotecaRef} style={{ width: '100%', scrollMarginTop: '90px' }}>
           <div className="dashboard-container">
-            <div style={{ borderBottom: '2px solid #cbd5e1', paddingBottom: '12px', marginBottom: '25px' }}>
+            <div style={{ borderBottom: '2px solid #cbd5e1', paddingBottom: '12px', marginBottom: '25px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
               <h2 style={{ fontSize: '22px', color: '#0f172a', margin: 0, fontWeight: '800' }}>BIBLIOTECA VIRTUAL (FLIPBOOK 3D)</h2>
+              {puedeGestionarCursos && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setErrorLibroForm('');
+                    setArchivoPdfNuevoLibro(null);
+                    setPortadaPreviewNuevoLibro('');
+                    setNuevoLibroForm(prev => ({ ...prev, autor: prev.autor || usuarioLogueado || 'Ing. Fabrizio Barzola' }));
+                    setModalNuevoLibro(true);
+                  }}
+                  style={{ background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', border: 'none', padding: '10px 18px', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)' }}
+                >
+                  + Añadir Nuevo Libro PDF
+                </button>
+              )}
             </div>
+
+            {notificacionBiblioteca && (
+              <div role="status" style={{ marginBottom: '18px', padding: '12px 16px', borderRadius: '10px', background: '#dcfce7', color: '#166534', border: '1px solid #86efac', fontWeight: 'bold', fontSize: '13px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>{notificacionBiblioteca}</span>
+                <button type="button" onClick={() => setNotificacionBiblioteca('')} aria-label="Cerrar aviso biblioteca" style={{ background: 'none', border: 'none', color: '#166534', cursor: 'pointer', fontWeight: 'bold' }}>✕</button>
+              </div>
+            )}
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '20px' }}>
               {listaLibros.map((libro) => (
@@ -2419,9 +2903,22 @@ export default function App() {
                     <span style={{ fontSize: '11px', color: '#2563eb', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: '6px' }}>{libro.modulo || libro.categoria}</span>
                     <h3 style={{ fontSize: '15px', color: '#0f172a', margin: '0 0 8px 0', fontWeight: 'bold' }}>{libro.titulo}</h3>
                     <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 15px 0' }}>Autor: {libro.autor}</p>
-                    <button onClick={() => abrirLibroConEnlaceTemporal(libro)} style={{ marginTop: 'auto', padding: '10px 16px', background: '#2563eb', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px' }}>
-                      Leer en Flipbook 3D
-                    </button>
+                    <div style={{ marginTop: 'auto', display: 'flex', gap: '6px' }}>
+                      <button onClick={() => abrirLibroConEnlaceTemporal(libro)} style={{ flex: 1, padding: '10px 14px', background: '#2563eb', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px' }}>
+                        Leer en Flipbook 3D
+                      </button>
+                      {puedeGestionarCursos && libro.esPersonalizado && (
+                        <button
+                          type="button"
+                          onClick={() => handleEliminarLibroPersonalizado(libro)}
+                          aria-label={`Eliminar libro ${libro.titulo}`}
+                          title="Eliminar libro agregado"
+                          style={{ padding: '10px 12px', background: '#fff1f2', color: '#be123c', border: '1px solid #fecaca', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}
+                        >
+                          🗑️
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}
@@ -3315,9 +3812,14 @@ export default function App() {
 
       {/* MODAL DE NUEVO CURSO (ADMIN Y DOCENTE) */}
       {modalNuevoCurso && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999, padding: '20px' }}>
+        <div role="dialog" aria-modal="true" aria-label="Añadir Nuevo Curso" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999, padding: '20px' }}>
           <div style={{ background: '#fff', width: '100%', maxWidth: '520px', maxHeight: '90vh', overflowY: 'auto', padding: '25px', borderRadius: '14px' }}>
             <h3 style={{ margin: '0 0 15px 0', color: '#0f172a' }}>Añadir Nuevo Curso</h3>
+            {errorCursoForm && (
+              <div style={{ background: '#fee2e2', color: '#991b1b', padding: '10px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', marginBottom: '12px' }}>
+                ⚠️ {errorCursoForm}
+              </div>
+            )}
             <form onSubmit={handleCrearCursoBD} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <input type="text" placeholder="Título del curso" value={nuevoCursoForm.titulo} onChange={e => setNuevoCursoForm({...nuevoCursoForm, titulo: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
               <div style={{ display: 'flex', gap: '10px' }}>
@@ -3335,15 +3837,148 @@ export default function App() {
               <input type="text" placeholder="Instructor" value={nuevoCursoForm.instructor} onChange={e => setNuevoCursoForm({...nuevoCursoForm, instructor: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
               <input type="text" placeholder="URL de Imagen (opcional)" value={nuevoCursoForm.imagen_url} onChange={e => setNuevoCursoForm({...nuevoCursoForm, imagen_url: e.target.value})} style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
               <textarea rows="3" placeholder="Temario (un módulo por línea)" value={nuevoCursoForm.temarioTexto} onChange={e => setNuevoCursoForm({...nuevoCursoForm, temarioTexto: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
-              <button type="submit" style={{ background: '#2563eb', color: '#fff', padding: '12px', borderRadius: '6px', border: 'none', fontWeight: 'bold', cursor: 'pointer', marginTop: '10px' }}>Guardar Curso</button>
+              <button type="submit" disabled={guardandoCurso} style={{ background: '#2563eb', color: '#fff', padding: '12px', borderRadius: '6px', border: 'none', fontWeight: 'bold', cursor: guardandoCurso ? 'wait' : 'pointer', marginTop: '10px' }}>
+                {guardandoCurso ? 'Guardando Curso...' : 'Guardar Curso'}
+              </button>
               <button type="button" onClick={() => setModalNuevoCurso(false)} style={{ background: '#e2e8f0', padding: '12px', borderRadius: '6px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>Cancelar</button>
             </form>
           </div>
         </div>
       )}
 
+      {/* MODAL DE NUEVO LIBRO PDF (ADMIN Y DOCENTE - RENDERIZADO EN PC Y CELULAR) */}
+      {modalNuevoLibro && (
+        <div role="dialog" aria-modal="true" aria-label="Añadir Nuevo Libro PDF" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999, padding: '20px' }}>
+          <div style={{ background: '#fff', width: '100%', maxWidth: '520px', maxHeight: '90vh', overflowY: 'auto', padding: '25px', borderRadius: '14px' }}>
+            <h3 style={{ margin: '0 0 6px 0', color: '#0f172a' }}>📚 Añadir Nuevo Libro PDF</h3>
+            <p style={{ margin: '0 0 14px 0', fontSize: '12px', color: '#64748b' }}>
+              Sube un documento PDF desde tu PC o celular (o ingresa una URL) para renderizarlo en el visor interactivo compatible con celulares.
+            </p>
+            {errorLibroForm && (
+              <div style={{ background: '#fee2e2', color: '#991b1b', padding: '10px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', marginBottom: '12px' }}>
+                ⚠️ {errorLibroForm}
+              </div>
+            )}
+            <form onSubmit={handleCrearLibroBD} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <input
+                type="text"
+                placeholder="Título del libro o manual técnico"
+                value={nuevoLibroForm.titulo}
+                onChange={e => setNuevoLibroForm({ ...nuevoLibroForm, titulo: e.target.value })}
+                required
+                style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+              />
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <input
+                  type="text"
+                  placeholder="Autor / Docente"
+                  value={nuevoLibroForm.autor}
+                  onChange={e => setNuevoLibroForm({ ...nuevoLibroForm, autor: e.target.value })}
+                  required
+                  style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', flex: 1, minWidth: '170px' }}
+                />
+                <select
+                  value={nuevoLibroForm.categoria}
+                  onChange={e => setNuevoLibroForm({ ...nuevoLibroForm, categoria: e.target.value })}
+                  style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', flex: 1, minWidth: '150px' }}
+                >
+                  <option value="mecatronica">Mecatrónica</option>
+                  <option value="ingenieria">Ingeniería</option>
+                  <option value="programacion">Programación</option>
+                  <option value="automatizacion">Automatización y PLC</option>
+                  <option value="robotica">Robótica</option>
+                  <option value="electronica">Electrónica</option>
+                </select>
+              </div>
+              <input
+                type="text"
+                placeholder="Módulo o especialidad (ej: Sistemas de Control y PLC)"
+                value={nuevoLibroForm.modulo}
+                onChange={e => setNuevoLibroForm({ ...nuevoLibroForm, modulo: e.target.value })}
+                style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+              />
+              <textarea
+                rows="2"
+                placeholder="Descripción breve del contenido (opcional)"
+                value={nuevoLibroForm.descripcion}
+                onChange={e => setNuevoLibroForm({ ...nuevoLibroForm, descripcion: e.target.value })}
+                style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+              />
+
+              <div style={{ background: '#f8fafc', border: '1px dashed #2563eb', borderRadius: '8px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <label style={{ fontSize: '12px', fontWeight: 'bold', color: '#0f172a' }}>
+                  📄 Archivo PDF (recomendado, hasta 20 MB):
+                </label>
+                <input
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  aria-label="Seleccionar archivo PDF"
+                  onChange={(e) => {
+                    const file = e.target.files && e.target.files[0];
+                    setArchivoPdfNuevoLibro(file || null);
+                    setErrorLibroForm('');
+                  }}
+                  style={{ fontSize: '12px' }}
+                />
+                {archivoPdfNuevoLibro && (
+                  <span style={{ fontSize: '11px', color: '#059669', fontWeight: 'bold' }}>
+                    ✓ Seleccionado: {archivoPdfNuevoLibro.name} ({(archivoPdfNuevoLibro.size / 1024).toFixed(1)} KB)
+                  </span>
+                )}
+                <span style={{ fontSize: '11px', color: '#64748b' }}>O pega una URL directa de PDF:</span>
+                <input
+                  type="text"
+                  placeholder="Ej: /manual_plc.pdf o https://..."
+                  value={nuevoLibroForm.pdfUrl}
+                  onChange={e => setNuevoLibroForm({ ...nuevoLibroForm, pdfUrl: e.target.value })}
+                  style={{ padding: '9px', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#fff', fontSize: '12px' }}
+                />
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <label style={{ fontSize: '12px', fontWeight: 'bold', color: '#334155' }}>
+                  🖼️ Portada del libro (URL o subir imagen opcional):
+                </label>
+                <input
+                  type="text"
+                  placeholder="URL de imagen de portada (opcional)"
+                  value={nuevoLibroForm.portada.startsWith('data:') ? '' : nuevoLibroForm.portada}
+                  onChange={e => {
+                    setPortadaPreviewNuevoLibro('');
+                    setNuevoLibroForm({ ...nuevoLibroForm, portada: e.target.value });
+                  }}
+                  style={{ padding: '9px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '12px' }}
+                />
+                <input
+                  type="file"
+                  accept="image/*"
+                  aria-label="Subir portada de libro"
+                  onChange={handleSeleccionarPortadaLibro}
+                  style={{ fontSize: '12px' }}
+                />
+                {portadaPreviewNuevoLibro && (
+                  <img src={portadaPreviewNuevoLibro} alt="Vista previa portada" style={{ width: '90px', height: '65px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+                )}
+              </div>
+
+              <button type="submit" disabled={guardandoLibro} style={{ background: '#2563eb', color: '#fff', padding: '12px', borderRadius: '6px', border: 'none', fontWeight: 'bold', cursor: guardandoLibro ? 'wait' : 'pointer', marginTop: '6px' }}>
+                {guardandoLibro ? 'Guardando y preparando PDF...' : 'Guardar Libro en Biblioteca'}
+              </button>
+              <button type="button" onClick={() => setModalNuevoLibro(false)} style={{ background: '#e2e8f0', padding: '12px', borderRadius: '6px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>Cancelar</button>
+            </form>
+          </div>
+        </div>
+      )}
+
       {/* VISOR FLIPBOOK 3D */}
-      {libroSeleccionado && <PdfFlipbook pdfUrl={libroSeleccionado} alCerrar={() => setLibroSeleccionado(null)} />}
+      {libroSeleccionado && (
+        <PdfFlipbook
+          pdfUrl={typeof libroSeleccionado === 'string' ? libroSeleccionado : libroSeleccionado.pdfUrl}
+          pdfData={typeof libroSeleccionado === 'object' ? libroSeleccionado.pdfData : null}
+          tituloLibro={typeof libroSeleccionado === 'object' ? libroSeleccionado.titulo : ''}
+          alCerrar={() => setLibroSeleccionado(null)}
+        />
+      )}
 
       {/* MODAL DETALLES DE LABORATORIO PRESENCIAL */}
       {laboratorioSeleccionado && (
