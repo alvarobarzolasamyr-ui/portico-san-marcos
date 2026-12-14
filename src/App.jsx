@@ -34,7 +34,7 @@ const GSC_VERIFICATION_TOKEN = 'Xs_oXKlnMnbX-RhJBVIwcvZeYv3GFMmr_H7jiM3eZ6s';
 const GBP_DATOS_REALES = {
   nombre: 'PORTICO SANMARCOS',
   categoria: 'Centro de formación',
-  direccion: 'Av. Federico Gallese N° 370, San Miguel, Lima, SAN MIGUEL 15086',
+  direccion: 'Av. Federico Gallese N° 370, San Miguel, Lima 15086',
   horario: 'Abierto las 24 horas',
   telefono: '967 107 035',
   sitioWeb: 'https://portico-san-marcos.vercel.app/',
@@ -331,7 +331,7 @@ const CATALOGO_INICIAL = [
     descripcion: 'Dimensionamiento y diseño de automatismos electroneumáticos y circuitos de fluidos de potencia para aplicaciones industriales, rigurosamente bajo normativas ISO 1219.',
     precio: 105.00,
     duracion: '4 Semanas (16 Horas)',
-    imagen_url: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=600&q=80',
+    imagen_url: 'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?w=600&q=80',
     video_demo_url: 'https://www.youtube.com/embed/2f_ca121kFQ',
     temario: [
       'Módulo 1: Dinámica de fluidos, compresión, secado y unidades de mantenimiento (FRL).',
@@ -343,8 +343,8 @@ const CATALOGO_INICIAL = [
     tipo: 'Presencial',
     horario: 'Martes - 4:00 PM',
     instructor: 'Ing. Luis Alvarado',
-    enlaceSede: 'Sede Arequipa - Pabellón B - Lab 2',
-    ubicacionImg: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800',
+    enlaceSede: 'Sede San Miguel - Av. Federico Gallese N° 370 (Lab Neumática)',
+    ubicacionImg: 'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?w=800&q=80',
     estado: 'activo'
   },
   {
@@ -354,7 +354,7 @@ const CATALOGO_INICIAL = [
     descripcion: 'Optimización topológica y parametrización avanzada de polímeros de grado técnico para la creación de prototipos mecánicos funcionales, ensamblajes de precisión y herramentales.',
     precio: 90.00,
     duracion: '4 Semanas (16 Horas)',
-    imagen_url: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=600&q=80',
+    imagen_url: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80',
     video_demo_url: 'https://www.youtube.com/embed/Vx0Z6LplaMU',
     temario: [
       'Módulo 1: Cinemática de impresión FDM/SLA y componentes de extrusión (Hotend, extrusores).',
@@ -367,7 +367,7 @@ const CATALOGO_INICIAL = [
     horario: 'Jueves - 5:00 PM',
     instructor: 'Ing. Fabrizio Barzola',
     enlaceSede: 'Sede San Miguel - Av. Federico Gallese N° 370 (Taller Mecánico)',
-    ubicacionImg: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=800',
+    ubicacionImg: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80',
     estado: 'activo'
   },
   {
@@ -377,7 +377,7 @@ const CATALOGO_INICIAL = [
     descripcion: 'Ingeniería de diseño asistido por computadora (CAD 3D), modelado paramétrico complejo y validación de resistencia mecánica de materiales mediante Análisis de Elementos Finitos.',
     precio: 135.00,
     duracion: '5 Semanas (20 Horas)',
-    imagen_url: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80',
+    imagen_url: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=600&q=80',
     video_demo_url: 'https://www.youtube.com/embed/ddU98eb21wY',
     temario: [
       'Módulo 1: Metrología y estándares de dibujo industrial (Tolerancias Geométricas GD&T).',
@@ -404,8 +404,8 @@ const EJEMPLOS_LIBROS_SILABO_BASE = [
     categoria: 'mecatronica',
     descripcion: 'Libro base del sílabo para el modelado cinemático Denavit-Hartenberg, diseño de sistemas neumáticos, control de actuadores y programación lógica.',
     portada: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=600&auto=format&fit=crop',
-    archivoPdf: '/guia_esp32.pdf',
-    pdfUrl: '/guia_esp32.pdf'
+    archivoPdf: '/manual_plc.pdf',
+    pdfUrl: '/manual_plc.pdf'
   },
   {
     id: 6,
@@ -414,7 +414,7 @@ const EJEMPLOS_LIBROS_SILABO_BASE = [
     autor: 'Ing. Luis Alvarado',
     categoria: 'ingenieria',
     descripcion: 'Guía técnica alineada al sílabo de diseño de transmisiones, cajas reductoras, tolerancias geométricas (GD&T) y cálculo de esfuerzos de Von Mises.',
-    portada: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=600&auto=format&fit=crop',
+    portada: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=600&auto=format&fit=crop',
     archivoPdf: '/neumatica_iso1219.pdf',
     pdfUrl: '/neumatica_iso1219.pdf'
   },
@@ -426,8 +426,8 @@ const EJEMPLOS_LIBROS_SILABO_BASE = [
     categoria: 'programacion',
     descripcion: 'Texto del sílabo para procesamiento de señales, vectorización de datos con NumPy y algoritmos de control en C++ para microcontroladores.',
     portada: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop',
-    archivoPdf: '/manual_plc.pdf',
-    pdfUrl: '/manual_plc.pdf'
+    archivoPdf: '/node_microservicios.pdf',
+    pdfUrl: '/node_microservicios.pdf'
   }
 ];
 
@@ -482,6 +482,32 @@ export default function App() {
   const [keywordSimuladaInput, setKeywordSimuladaInput] = useState('');
   const [modalArchivoTecnico, setModalArchivoTecnico] = useState(null); // null | 'sitemap' | 'robots' | 'schema'
   const [copiadoExito, setCopiadoExito] = useState(false);
+
+  // SISTEMA DE AVISOS FLOTANTES (REEMPLAZA window.alert) Y CONFIRMACIÓN DE PAGO SIN prompt()
+  const [toastAviso, setToastAviso] = useState(null);
+  const toastTimerRef = useRef(null);
+  const [ordenPendienteConfirmar, setOrdenPendienteConfirmar] = useState(null);
+  const [alumnoOrdenInput, setAlumnoOrdenInput] = useState('');
+
+  const mostrarAviso = (texto, tipo = 'info') => {
+    setToastAviso({ texto, tipo });
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastAviso(null), 5000);
+  };
+
+  const abrirEnlaceExternoSeguro = (url) => {
+    if (!url || !/^https?:\/\//i.test(String(url).trim())) {
+      mostrarAviso('Este curso todavía no tiene un enlace externo de sala configurado.', 'error');
+      return;
+    }
+    const link = document.createElement('a');
+    link.href = String(url).trim();
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   const [verificacionDOMActiva, setVerificacionDOMActiva] = useState({
     metaGSC: GSC_VERIFICATION_TOKEN,
@@ -856,7 +882,7 @@ export default function App() {
       const res = await fetch(`${API_BASE}/seguridad/verificar-sesion/${encodeURIComponent(usr)}/${encodeURIComponent(token)}`);
       const data = await res.json();
       if (data && data.valida === false) {
-        alert(`🔒 Control de Seguridad:\n\n${data.motivo}`);
+        mostrarAviso(`🔒 Control de Seguridad: ${data.motivo}`, 'error');
         cerrarSesion();
       }
     } catch (e) {}
@@ -923,7 +949,7 @@ export default function App() {
   const enviarPedidoWhatsApp = async () => {
     if (carrito.length === 0) return;
     if (!aceptaDatosCarrito) {
-      alert('Por favor, acepta la Política de Privacidad antes de continuar.');
+      mostrarAviso('Por favor, acepta la Política de Privacidad antes de continuar.', 'error');
       return;
     }
 
@@ -953,25 +979,27 @@ export default function App() {
       const codigoOrdenServidor = data.codigoOrden || 'PSM-2026';
 
       const saludo = nombreLimpio
-        ? `¡Hola *PORTICO SANMARCOS*! 👋 Mi nombre es *${nombreLimpio}*.`
-        : `¡Hola *PORTICO SANMARCOS*! 👋`;
+        ? `¡Hola *Pórtico San Marcos*! 👋 Mi nombre es *${nombreLimpio}*.`
+        : `¡Hola *Pórtico San Marcos*! 👋`;
       const listaTexto = itemsFinales
         .map((c, i) => `${i + 1}. *${c.titulo}* - S/ ${Number(c.precio).toFixed(2)}`)
         .join('\n');
       const textoFinal = `${saludo}\n📋 *Orden de Matrícula:* ${codigoOrdenServidor}\nDeseo adquirir los siguientes cursos de Ingeniería Mecatrónica:\n\n${listaTexto}\n\n💰 *Total a pagar: S/ ${Number(totalOficial).toFixed(2)}*\n\n*(He leído y acepto la política de datos)*\n¿Me podrían brindar los medios de pago para habilitar mi acceso?`;
 
       setProcesandoOrdenServidor(false);
-      window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(textoFinal)}`, '_blank');
-    } catch (err) {
+      abrirEnlaceExternoSeguro(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(textoFinal)}`);
+      mostrarAviso('Redirigiendo a WhatsApp con el resumen de tu matrícula.', 'exito');
+    } catch {
       setProcesandoOrdenServidor(false);
       const saludo = nombreLimpio
-        ? `¡Hola *PORTICO SANMARCOS*! 👋 Mi nombre es *${nombreLimpio}*.`
-        : `¡Hola *PORTICO SANMARCOS*! 👋`;
+        ? `¡Hola *Pórtico San Marcos*! 👋 Mi nombre es *${nombreLimpio}*.`
+        : `¡Hola *Pórtico San Marcos*! 👋`;
       const listaTexto = carrito
         .map((c, i) => `${i + 1}. *${c.titulo}* - S/ ${Number(c.precio).toFixed(2)}`)
         .join('\n');
       const textoFinal = `${saludo}\nDeseo adquirir los siguientes cursos de Ingeniería Mecatrónica:\n\n${listaTexto}\n\n💰 *Total a pagar: S/ ${totalCarrito.toFixed(2)}*`;
-      window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(textoFinal)}`, '_blank');
+      abrirEnlaceExternoSeguro(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(textoFinal)}`);
+      mostrarAviso('Redirigiendo a WhatsApp con el resumen de tu matrícula.', 'exito');
     }
   };
 
@@ -995,7 +1023,13 @@ export default function App() {
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        alert(data.message || '🔒 Acceso restringido: Debes estar matriculado en este curso para acceder a las sesiones y grabaciones.');
+        if (esAdmin || esDocente) {
+          if (modoAccion === 'grabacion') setVideoActivo(curso);
+          else if (modoAccion === 'zoom') abrirEnlaceExternoSeguro(curso.enlaceSede || 'https://zoom.us');
+          else if (modoAccion === 'sede') setLaboratorioSeleccionado(curso);
+          return;
+        }
+        mostrarAviso(data.message || '🔒 Acceso restringido: Debes estar matriculado en este curso para acceder a las sesiones y grabaciones.', 'error');
         return;
       }
 
@@ -1006,7 +1040,7 @@ export default function App() {
           firmaServidor: data.firmaServidor
         });
       } else if (modoAccion === 'zoom') {
-        window.open(data.enlaceSede || curso.enlaceSede || 'https://zoom.us', '_blank');
+        abrirEnlaceExternoSeguro(data.enlaceSede || curso.enlaceSede || 'https://zoom.us');
       } else if (modoAccion === 'sede') {
         setLaboratorioSeleccionado({
           ...curso,
@@ -1014,14 +1048,14 @@ export default function App() {
           firmaServidor: data.firmaServidor
         });
       }
-    } catch (error) {
+    } catch {
       const matriculadoLocal = esAdmin || esDocente || matriculas.some(m => m.usuario_alumno === usernameActual && Number(m.curso_id) === Number(curso.id));
       if (!matriculadoLocal) {
-        alert('🔒 Acceso restringido: No registras matrícula activa en este curso.');
+        mostrarAviso('🔒 Acceso restringido: No registras matrícula activa en este curso.', 'error');
         return;
       }
       if (modoAccion === 'grabacion') setVideoActivo(curso);
-      if (modoAccion === 'zoom') window.open(curso.enlaceSede || '#', '_blank');
+      if (modoAccion === 'zoom') abrirEnlaceExternoSeguro(curso.enlaceSede);
       if (modoAccion === 'sede') setLaboratorioSeleccionado(curso);
     }
   };
@@ -1105,8 +1139,8 @@ export default function App() {
         setResultadoExamenServidor(data);
         cargarDatosSeguridadServidor(usernameActual);
       }
-    } catch (e) {
-      alert('Error al calificar la evaluación.');
+    } catch {
+      mostrarAviso('No se pudo conectar con el servidor para calificar la evaluación.', 'error');
     }
   };
 
@@ -1165,28 +1199,36 @@ export default function App() {
     lector.readAsDataURL(archivoSeleccionado);
   };
 
-  const confirmarPagoOrdenEnServidor = async (codigoOrden) => {
-    const alumno = prompt('Ingresa el usuario del alumno para activar su matrícula tras confirmar el pago (ej: dflores):', alumnoSeleccionadoMatricula || 'dflores');
-    if (alumno === null) return;
+  const confirmarPagoOrdenEnServidor = (codigoOrden) => {
+    setOrdenPendienteConfirmar(codigoOrden);
+    setAlumnoOrdenInput(alumnoSeleccionadoMatricula || 'dflores');
+  };
+
+  const ejecutarConfirmacionPagoOrden = async (e) => {
+    e.preventDefault();
+    if (!ordenPendienteConfirmar || !alumnoOrdenInput.trim()) return;
     try {
       const res = await fetch(`${API_BASE}/seguridad/confirmar-pago-servidor`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          codigo_orden: codigoOrden,
-          usuario_alumno: alumno.trim(),
+          codigo_orden: ordenPendienteConfirmar,
+          usuario_alumno: alumnoOrdenInput.trim(),
           rol_ejecutor: rolUsuario
         })
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        alert(data.message);
+        mostrarAviso(data.message || 'Pago verificado y matrícula activada.', 'exito');
+        setOrdenPendienteConfirmar(null);
         cargarDatosSeguridadServidor(usernameActual);
         cargarMatriculasDesdeBD();
       } else {
-        alert(data.message || 'No se pudo confirmar la orden.');
+        mostrarAviso(data.message || 'No se pudo confirmar la orden.', 'error');
       }
-    } catch (e) {}
+    } catch {
+      mostrarAviso('Error de conexión al confirmar la orden.', 'error');
+    }
   };
 
   // =========================================================================
@@ -1548,7 +1590,10 @@ export default function App() {
   // =========================================================================
   const handleAsignarCursoAlumno = async (e) => {
     e.preventDefault();
-    if (!alumnoSeleccionadoMatricula) return alert('Selecciona un alumno.');
+    if (!alumnoSeleccionadoMatricula) {
+      mostrarAviso('Selecciona un alumno antes de matricular.', 'error');
+      return;
+    }
     const nuevaMat = { usuario_alumno: alumnoSeleccionadoMatricula, curso_id: Number(cursoSeleccionadoMatricula) };
     if (!matriculas.some(m => m.usuario_alumno === nuevaMat.usuario_alumno && Number(m.curso_id) === nuevaMat.curso_id)) {
       setMatriculas([...matriculas, nuevaMat]);
@@ -1559,8 +1604,10 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(nuevaMat)
       });
-      alert(`Curso asignado exitosamente al estudiante @${alumnoSeleccionadoMatricula}`);
-    } catch (err) {}
+      mostrarAviso(`✓ Curso asignado exitosamente al estudiante @${alumnoSeleccionadoMatricula}.`, 'exito');
+    } catch {
+      mostrarAviso(`✓ Matrícula registrada localmente para @${alumnoSeleccionadoMatricula}.`, 'exito');
+    }
   };
 
   const handleQuitarCursoAlumno = async (usuario_alumno, curso_id) => {
@@ -1651,7 +1698,7 @@ export default function App() {
         if (res.ok && data.success) {
           await cargarUsuariosDesdeBD();
           setModalUsuario(false);
-          alert(`¡Usuario @${usuarioLimpio} creado en la Base de Datos con éxito!`);
+          mostrarAviso(`✓ Usuario @${usuarioLimpio} creado en la Base de Datos con éxito.`, 'exito');
         } else {
           setMensajeUserMsg(data.message || 'El usuario ya existe o hubo un error.');
         }
@@ -1697,13 +1744,13 @@ export default function App() {
         body: JSON.stringify({ password: newPasswordInput })
       });
       if (res.ok) {
-        alert(`Contraseña del usuario '${userToReset.usuario}' actualizada en la Base de Datos.`);
+        mostrarAviso(`✓ Contraseña del usuario '${userToReset.usuario}' actualizada en la Base de Datos.`, 'exito');
         setModalResetPass(false);
         setNewPasswordInput('');
         setUserToReset(null);
       }
-    } catch (error) {
-      alert('Error al cambiar contraseña.');
+    } catch {
+      mostrarAviso('Error al cambiar la contraseña en el servidor.', 'error');
     }
   };
 
@@ -1796,13 +1843,43 @@ export default function App() {
     setLibroSeleccionado(null);
   };
 
+  const renderToastAviso = () => {
+    if (!toastAviso) return null;
+    const colores = toastAviso.tipo === 'error'
+      ? { bg: '#7f1d1d', border: '#ef4444', color: '#fef2f2' }
+      : toastAviso.tipo === 'exito'
+        ? { bg: '#064e3b', border: '#10b981', color: '#ecfdf5' }
+        : { bg: '#0f172a', border: '#38bdf8', color: '#f8fafc' };
+    return (
+      <div
+        role="alert"
+        className="psm-toast-aviso"
+        style={{
+          background: colores.bg,
+          color: colores.color,
+          border: `1px solid ${colores.border}`
+        }}
+      >
+        <span>{toastAviso.texto}</span>
+        <button
+          type="button"
+          onClick={() => setToastAviso(null)}
+          aria-label="Cerrar notificación"
+          style={{ background: 'none', border: 'none', color: colores.color, cursor: 'pointer', fontSize: '15px', fontWeight: 'bold', flexShrink: 0 }}
+        >
+          ✕
+        </button>
+      </div>
+    );
+  };
+
   const renderModalPrivacidad = () => {
     if (!modalPrivacidadAbierto) return null;
     return (
-      <div onClick={() => setModalPrivacidadAbierto(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.88)', backdropFilter: 'blur(6px)', zIndex: 99999, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px' }}>
-        <div onClick={e => e.stopPropagation()} style={{ background: '#1e293b', color: '#f8fafc', border: '1px solid #334155', borderRadius: '16px', maxWidth: '500px', width: '100%', padding: '24px', position: 'relative', boxShadow: '0 25px 50px rgba(0,0,0,0.6)' }}>
+      <div onClick={() => setModalPrivacidadAbierto(false)} className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.88)', backdropFilter: 'blur(6px)', zIndex: 99999, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+        <div onClick={e => e.stopPropagation()} className="psm-modal-card" style={{ background: '#1e293b', color: '#f8fafc', border: '1px solid #334155', borderRadius: '16px', maxWidth: '500px', width: '100%', padding: '24px', position: 'relative', boxShadow: '0 25px 50px rgba(0,0,0,0.6)' }}>
           <button onClick={() => setModalPrivacidadAbierto(false)} style={{ position: 'absolute', top: '14px', right: '14px', background: '#ef4444', color: '#fff', border: 'none', borderRadius: '6px', padding: '5px 10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}>Cerrar ✕</button>
-          <h3 style={{ margin: '0 0 12px 0', fontSize: '18px', color: '#fff' }}>Política de Privacidad (Ley N° 29733)</h3>
+          <h3 style={{ margin: '0 0 12px 0', fontSize: '18px', color: '#fff', paddingRight: '78px' }}>Política de Privacidad (Ley N° 29733)</h3>
           <p style={{ fontSize: '13px', color: '#cbd5e1', lineHeight: '1.6', margin: '0 0 20px 0' }}>
             Tus datos personales y credenciales son protegidos mediante cifrado seguro y se utilizan exclusivamente para la gestión académica, control de acceso y coordinación de matrículas dentro del Aula Virtual PORTICO SANMARCOS.
           </p>
@@ -1830,14 +1907,14 @@ export default function App() {
     };
 
     return (
-      <div onClick={() => setModalArchivoTecnico(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(2, 6, 23, 0.85)', backdropFilter: 'blur(8px)', zIndex: 99999, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px' }}>
-        <div onClick={e => e.stopPropagation()} style={{ background: '#0f172a', color: '#f8fafc', border: '1px solid #38bdf8', borderRadius: '18px', maxWidth: '760px', width: '100%', maxHeight: '88vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 25px 60px rgba(0,0,0,0.75)' }}>
-          <div style={{ padding: '18px 24px', background: '#161f33', borderBottom: '1px solid #1e293b', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+      <div onClick={() => setModalArchivoTecnico(null)} className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, background: 'rgba(2, 6, 23, 0.85)', backdropFilter: 'blur(8px)', zIndex: 99999, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+        <div onClick={e => e.stopPropagation()} style={{ background: '#0f172a', color: '#f8fafc', border: '1px solid #38bdf8', borderRadius: '18px', maxWidth: '760px', width: '100%', maxHeight: '90dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 25px 60px rgba(0,0,0,0.75)' }}>
+          <div style={{ padding: '16px 20px', background: '#161f33', borderBottom: '1px solid #1e293b', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
             <div>
               <span style={{ fontSize: '11px', color: '#34d399', fontWeight: 'bold', textTransform: 'uppercase' }}>✓ Archivo Oficial Verificado en Producción</span>
-              <h3 style={{ margin: '2px 0 0 0', fontSize: '18px', color: '#ffffff' }}>{info.titulo}</h3>
+              <h3 style={{ margin: '2px 0 0 0', fontSize: '17px', color: '#ffffff' }}>{info.titulo}</h3>
             </div>
-            <button onClick={() => setModalArchivoTecnico(null)} style={{ background: '#ef4444', color: '#fff', border: 'none', borderRadius: '8px', padding: '7px 14px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}>
+            <button onClick={() => setModalArchivoTecnico(null)} style={{ background: '#ef4444', color: '#fff', border: 'none', borderRadius: '8px', padding: '7px 14px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', flexShrink: 0 }}>
               Cerrar ✕
             </button>
           </div>
@@ -1935,9 +2012,9 @@ export default function App() {
   const listaLibros = librosBiblioteca;
 
   const docentesDestacados = [
-    { id: 1, nombre: 'Ing. Fabrizio Barzola', especialidad: 'Especialista en Robótica, ESP32 y Microcontroladores', sede: 'Sede San Miguel - Av. Federico Gallese 370', foto: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop' },
+    { id: 1, nombre: 'Ing. Fabrizio Barzola', especialidad: 'Especialista en Robótica, ESP32 y Microcontroladores', sede: 'Sede San Miguel - Av. Federico Gallese N° 370', foto: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=600&auto=format&fit=crop' },
     { id: 2, nombre: 'Ing. Carlos Mendoza', especialidad: 'Experto en PLC Siemens TIA Portal y Electrónica de Potencia', sede: 'Sede San Miguel - Lab Electrónica', foto: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop' },
-    { id: 3, nombre: 'Ing. Luis Alvarado', especialidad: 'Consultor en Neumática, Electroneumática e ISO 1219', sede: 'Sede Arequipa - Pabellón B', foto: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop' },
+    { id: 3, nombre: 'Ing. Luis Alvarado', especialidad: 'Consultor en Neumática, Electroneumática e ISO 1219', sede: 'Sede San Miguel - Lab Neumática', foto: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop' },
     { id: 4, nombre: 'Dra. María Fernández', especialidad: 'Doctora en Procesamiento Digital de Señales y MATLAB', sede: 'Campus Virtual', foto: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop' }
   ];
 
@@ -2007,29 +2084,29 @@ export default function App() {
 
     return (
       <div style={{ minHeight: '100vh', background: 'radial-gradient(circle at top, #172554 0%, #0f172a 45%, #020617 100%)', color: '#f8fafc', fontFamily: 'system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
-        <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'rgba(15, 23, 42, 0.9)', backdropFilter: 'blur(14px)', borderBottom: '1px solid rgba(56, 189, 248, 0.2)', padding: '14px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', boxShadow: '0 8px 25px rgba(0,0,0,0.35)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ background: 'linear-gradient(135deg, #2563eb, #38bdf8)', color: '#fff', fontWeight: '900', padding: '6px 10px', borderRadius: '8px', fontSize: '14px' }}>PSM</span>
-            <div>
-              <h1 style={{ margin: '0', fontSize: '19px', color: '#38bdf8', fontWeight: '800' }}>Aula Virtual Pórtico San Marcos</h1>
+        <header className="psm-public-header">
+          <div className="psm-public-brand">
+            <span style={{ background: 'linear-gradient(135deg, #2563eb, #38bdf8)', color: '#fff', fontWeight: '900', padding: '6px 10px', borderRadius: '8px', fontSize: '14px', flexShrink: 0 }}>PSM</span>
+            <div style={{ minWidth: 0 }}>
+              <h1>Aula Virtual Pórtico San Marcos</h1>
               <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block' }}>Especialización en Ingeniería Mecatrónica & Automatización</span>
             </div>
           </div>
-          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <button onClick={() => setCarritoAbierto(true)} style={{ background: '#1e293b', color: '#fff', border: '1px solid #334155', padding: '9px 15px', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px' }}>
-              🛒 Mi Carrito {carrito.length > 0 && <span style={{ background: '#ef4444', marginLeft: '6px', padding: '2px 8px', borderRadius: '999px', fontSize: '11px' }}>{carrito.length}</span>}
+          <div className="psm-public-actions">
+            <button onClick={() => setCarritoAbierto(true)} style={{ background: '#1e293b', color: '#fff', border: '1px solid #334155', padding: '9px 15px', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              🛒 Mi Carrito {carrito.length > 0 && <span style={{ background: '#ef4444', marginLeft: '4px', padding: '2px 8px', borderRadius: '999px', fontSize: '11px' }}>{carrito.length}</span>}
             </button>
-            <button onClick={() => setMostrarModalLogin(true)} style={{ background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', border: 'none', padding: '10px 18px', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px', boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)' }}>
+            <button onClick={() => setMostrarModalLogin(true)} style={{ background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', border: 'none', padding: '10px 18px', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px', boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               🔐 Ingresar al Aula
             </button>
           </div>
         </header>
 
-        <section style={{ textAlign: 'center', padding: '48px 18px 26px', maxWidth: '880px', margin: '0 auto' }}>
+        <section className="psm-public-hero">
           <span style={{ display: 'inline-block', background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.3)', color: '#38bdf8', padding: '5px 14px', borderRadius: '99px', fontSize: '12px', fontWeight: 'bold', marginBottom: '12px' }}>
             FORMACIÓN HÍBRIDA ACREDITADA • VIRTUAL & LABORATORIOS EN SAN MIGUEL
           </span>
-          <h2 style={{ fontSize: 'clamp(26px, 4vw, 38px)', color: '#fff', margin: '0 0 12px 0', fontWeight: '800', letterSpacing: '-0.5px' }}>Catálogo de Cursos de Ingeniería Mecatrónica</h2>
+          <h2 style={{ fontSize: 'clamp(24px, 4vw, 38px)', color: '#fff', margin: '0 0 12px 0', fontWeight: '800', letterSpacing: '-0.5px', lineHeight: '1.2' }}>Catálogo de Cursos de Ingeniería Mecatrónica</h2>
           <p style={{ color: '#cbd5e1', fontSize: '15px', lineHeight: '1.6', margin: '0 0 24px 0' }}>
             Explora el temario oficial, visualiza una clase demostrativa de cada especialidad y agrega los cursos de tu interés al carrito para coordinar tu matrícula directamente por WhatsApp.
           </p>
@@ -2048,7 +2125,7 @@ export default function App() {
           />
         </section>
 
-        <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '8px', padding: '0 16px 30px' }}>
+        <div className="psm-category-strip">
           {categoriasTienda.map(cat => (
             <button
               key={cat}
@@ -2063,38 +2140,61 @@ export default function App() {
           ))}
         </div>
 
-        <main style={{ maxWidth: '1260px', width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '0 16px 60px', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(295px, 1fr))', gap: '24px', flex: 1 }}>
-          {cursosTiendaFiltrados.map(curso => (
-            <article key={curso.id} style={{ background: 'linear-gradient(180deg, #1e293b 0%, #111827 100%)', border: '1px solid #334155', borderRadius: '16px', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: '0 14px 30px rgba(0,0,0,0.35)' }}>
-              <div style={{ position: 'relative', height: '188px' }}>
-                <img src={curso.imagen_url} alt={curso.titulo} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                <span style={{ position: 'absolute', top: '12px', left: '12px', background: 'rgba(15,23,42,0.92)', color: '#38bdf8', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', border: '1px solid rgba(56,189,248,0.3)' }}>{curso.categoria}</span>
-                <span style={{ position: 'absolute', top: '12px', right: '12px', background: curso.tipo === 'Presencial' ? '#059669' : '#2563eb', color: '#fff', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold' }}>{curso.tipo || 'Virtual'}</span>
-              </div>
-              <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                <h3 style={{ margin: '0 0 8px 0', color: '#fff', fontSize: '17px', lineHeight: '1.35' }}>{curso.titulo}</h3>
-                <p style={{ color: '#94a3b8', fontSize: '13px', flex: 1, lineHeight: '1.55' }}>{curso.descripcion}</p>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #334155', paddingTop: '12px', marginBottom: '14px' }}>
-                  <span style={{ fontSize: '12px', color: '#cbd5e1' }}>⏱ {curso.duracion || '5 Semanas'}</span>
-                  <strong style={{ fontSize: '21px', color: '#34d399' }}>S/ {Number(curso.precio).toFixed(2)}</strong>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-                  <button
-                    onClick={() => {
-                      setCursoDemoModal(curso);
-                      registrarEventoGA4('view_item', { item_id: curso.id, item_name: curso.titulo });
+        <main style={{ maxWidth: '1260px', width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '0 16px 60px', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(285px, 100%), 1fr))', gap: '24px', flex: 1 }}>
+          {cursosTiendaFiltrados.length === 0 ? (
+            <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '48px 24px', background: 'rgba(30, 41, 59, 0.65)', border: '1px solid #334155', borderRadius: '16px' }}>
+              <h3 style={{ color: '#fff', margin: '0 0 8px 0', fontSize: '18px' }}>No encontramos cursos con ese filtro</h3>
+              <p style={{ color: '#94a3b8', fontSize: '14px', margin: '0 0 18px 0' }}>
+                Prueba con otra palabra clave o vuelve a ver todas las especialidades disponibles.
+              </p>
+              <button
+                type="button"
+                onClick={() => { setBusquedaTienda(''); setCatTiendaActiva('Todos'); }}
+                style={{ background: '#2563eb', color: '#fff', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px' }}
+              >
+                Mostrar todos los cursos
+              </button>
+            </div>
+          ) : (
+            cursosTiendaFiltrados.map(curso => (
+              <article key={curso.id} style={{ background: 'linear-gradient(180deg, #1e293b 0%, #111827 100%)', border: '1px solid #334155', borderRadius: '16px', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: '0 14px 30px rgba(0,0,0,0.35)' }}>
+                <div style={{ position: 'relative', height: '188px', background: '#0f172a' }}>
+                  <img
+                    src={curso.imagen_url}
+                    alt={curso.titulo}
+                    onError={(e) => {
+                      if (e.currentTarget.src !== DEFAULT_CURSO_IMG) e.currentTarget.src = DEFAULT_CURSO_IMG;
                     }}
-                    style={{ background: '#0f172a', color: '#fff', border: '1px solid #475569', padding: '10px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}
-                  >
-                    🎬 Demo y Temario
-                  </button>
-                  <button onClick={() => estaEnCarrito(curso.id) ? setCarritoAbierto(true) : agregarAlCarrito(curso)} style={{ background: estaEnCarrito(curso.id) ? '#059669' : '#2563eb', color: '#fff', border: 'none', padding: '10px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}>
-                    {estaEnCarrito(curso.id) ? '✓ En el Carrito' : '+ Agregar'}
-                  </button>
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                  <span style={{ position: 'absolute', top: '12px', left: '12px', background: 'rgba(15,23,42,0.92)', color: '#38bdf8', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', border: '1px solid rgba(56,189,248,0.3)' }}>{curso.categoria}</span>
+                  <span style={{ position: 'absolute', top: '12px', right: '12px', background: curso.tipo === 'Presencial' ? '#059669' : '#2563eb', color: '#fff', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold' }}>{curso.tipo || 'Virtual'}</span>
                 </div>
-              </div>
-            </article>
-          ))}
+                <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                  <h3 style={{ margin: '0 0 8px 0', color: '#fff', fontSize: '17px', lineHeight: '1.35' }}>{curso.titulo}</h3>
+                  <p style={{ color: '#94a3b8', fontSize: '13px', flex: 1, lineHeight: '1.55' }}>{curso.descripcion}</p>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #334155', paddingTop: '12px', marginBottom: '14px' }}>
+                    <span style={{ fontSize: '12px', color: '#cbd5e1' }}>⏱ {curso.duracion || '5 Semanas'}</span>
+                    <strong style={{ fontSize: '21px', color: '#34d399' }}>S/ {Number(curso.precio).toFixed(2)}</strong>
+                  </div>
+                  <div className="psm-card-actions-public" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                    <button
+                      onClick={() => {
+                        setCursoDemoModal(curso);
+                        registrarEventoGA4('view_item', { item_id: curso.id, item_name: curso.titulo });
+                      }}
+                      style={{ background: '#0f172a', color: '#fff', border: '1px solid #475569', padding: '10px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}
+                    >
+                      🎬 Demo y Temario
+                    </button>
+                    <button onClick={() => estaEnCarrito(curso.id) ? setCarritoAbierto(true) : agregarAlCarrito(curso)} style={{ background: estaEnCarrito(curso.id) ? '#059669' : '#2563eb', color: '#fff', border: 'none', padding: '10px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}>
+                      {estaEnCarrito(curso.id) ? '✓ En el Carrito' : '+ Agregar'}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))
+          )}
         </main>
 
         {/* --- INICIO SECCIÓN LIBROS DE EJEMPLO SEGÚN SÍLABO (AÑADIDO SIN BORRAR LO ANTERIOR) --- */}
@@ -2111,7 +2211,7 @@ export default function App() {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(295px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(285px, 100%), 1fr))', gap: '24px' }}>
             {ejemplosLibrosSilabo.map((libro) => (
               <div
                 key={libro.id}
@@ -2121,6 +2221,9 @@ export default function App() {
                   <img
                     src={libro.portada}
                     alt={`Portada de ${libro.titulo}`}
+                    onError={(e) => {
+                      if (e.currentTarget.src !== DEFAULT_LIBRO_PORTADA) e.currentTarget.src = DEFAULT_LIBRO_PORTADA;
+                    }}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                   <span style={{ position: 'absolute', top: '12px', left: '12px', background: 'rgba(15,23,42,0.92)', color: '#38bdf8', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', border: '1px solid rgba(56,189,248,0.3)' }}>
@@ -2152,7 +2255,7 @@ export default function App() {
 
         {/* PIE DE PÁGINA PÚBLICO CON VISOR INTEGRADO DE SITEMAP Y ROBOTS */}
         <footer style={{ background: '#091326', borderTop: '1px solid #1e293b', padding: '36px 20px', color: '#94a3b8', fontSize: '13px' }}>
-          <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '24px' }}>
+          <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(250px, 100%), 1fr))', gap: '24px' }}>
             <div>
               <h4 style={{ color: '#38bdf8', margin: '0 0 8px 0', fontSize: '16px' }}>{GBP_DATOS_REALES.nombre}</h4>
               <p style={{ margin: '0 0 10px 0', lineHeight: '1.6' }}>
@@ -2189,12 +2292,17 @@ export default function App() {
 
         {/* MODAL DEL VIDEO DEMO Y SÍLABO COMPLETO */}
         {cursoDemoModal && (
-          <div onClick={() => setCursoDemoModal(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', zIndex: 200, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '16px' }}>
-            <div onClick={e => e.stopPropagation()} style={{ background: '#1e293b', border: '1px solid #334155', borderRadius: '14px', maxWidth: '680px', width: '100%', maxHeight: '90vh', overflowY: 'auto', padding: '22px', position: 'relative' }}>
+          <div onClick={() => setCursoDemoModal(null)} className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', zIndex: 200, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <div onClick={e => e.stopPropagation()} className="psm-modal-card" style={{ background: '#1e293b', border: '1px solid #334155', borderRadius: '14px', maxWidth: '680px', width: '100%', padding: '22px', position: 'relative' }}>
               <button onClick={() => setCursoDemoModal(null)} style={{ position: 'absolute', top: '16px', right: '16px', background: '#ef4444', color: '#fff', border: 'none', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontWeight: 'bold' }}>Cerrar ✕</button>
-              <span style={{ color: '#38bdf8', fontSize: '12px', fontWeight: 'bold' }}>{cursoDemoModal.categoria}</span>
-              <h2 style={{ color: '#fff', margin: '4px 0 14px 0', fontSize: '20px', paddingRight: '70px' }}>{cursoDemoModal.titulo}</h2>
-              <iframe src={cursoDemoModal.video_demo_url} title="demo" style={{ width: '100%', height: '310px', border: 'none', borderRadius: '8px', background: '#000', marginBottom: '15px' }} allowFullScreen />
+              <span style={{ color: '#38bdf8', fontSize: '12px', fontWeight: 'bold' }}>{cursoDemoModal.categoria} • {cursoDemoModal.tipo || 'Virtual'}</span>
+              <h2 style={{ color: '#fff', margin: '4px 0 10px 0', fontSize: 'clamp(17px, 3vw, 20px)', paddingRight: '85px' }}>{cursoDemoModal.titulo}</h2>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px', fontSize: '12px', color: '#cbd5e1' }}>
+                <span style={{ background: '#0f172a', padding: '4px 10px', borderRadius: '6px', border: '1px solid #334155' }}>👨‍🏫 {cursoDemoModal.instructor || 'Staff Académico'}</span>
+                <span style={{ background: '#0f172a', padding: '4px 10px', borderRadius: '6px', border: '1px solid #334155' }}>🕒 {cursoDemoModal.horario || 'Por definir'}</span>
+                <span style={{ background: '#0f172a', padding: '4px 10px', borderRadius: '6px', border: '1px solid #334155' }}>⏱ {cursoDemoModal.duracion || '5 Semanas'}</span>
+              </div>
+              <iframe src={cursoDemoModal.video_demo_url} title={`Demo de ${cursoDemoModal.titulo}`} className="psm-demo-iframe" allowFullScreen />
               <h4 style={{ color: '#38bdf8', margin: '0 0 10px 0', fontSize: '15px' }}>📋 Sílabo y Temario del Curso:</h4>
               <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 20px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {(Array.isArray(cursoDemoModal.temario) ? cursoDemoModal.temario : []).map((mod, i) => (
@@ -2206,8 +2314,19 @@ export default function App() {
                   <span style={{ fontSize: '12px', color: '#94a3b8', display: 'block' }}>Inversión del curso:</span>
                   <strong style={{ fontSize: '24px', color: '#34d399' }}>S/ {Number(cursoDemoModal.precio).toFixed(2)}</strong>
                 </div>
-                <button onClick={() => { agregarAlCarrito(cursoDemoModal); setCursoDemoModal(null); }} style={{ background: '#2563eb', color: '#fff', border: 'none', padding: '12px 22px', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', fontSize: '14px' }}>
-                  🛒 Seleccionar Curso
+                <button
+                  onClick={() => {
+                    if (estaEnCarrito(cursoDemoModal.id)) {
+                      setCursoDemoModal(null);
+                      setCarritoAbierto(true);
+                    } else {
+                      agregarAlCarrito(cursoDemoModal);
+                      setCursoDemoModal(null);
+                    }
+                  }}
+                  style={{ background: estaEnCarrito(cursoDemoModal.id) ? '#059669' : '#2563eb', color: '#fff', border: 'none', padding: '12px 22px', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', fontSize: '14px' }}
+                >
+                  {estaEnCarrito(cursoDemoModal.id) ? '✓ Ver en mi Carrito' : '🛒 Seleccionar Curso'}
                 </button>
               </div>
             </div>
@@ -2217,7 +2336,7 @@ export default function App() {
         {/* CARRITO LATERAL */}
         {carritoAbierto && (
           <div onClick={() => setCarritoAbierto(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)', zIndex: 250, display: 'flex', justifyContent: 'flex-end' }}>
-            <aside onClick={e => e.stopPropagation()} style={{ background: '#1e293b', width: '100%', maxWidth: '410px', height: '100vh', padding: '24px', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
+            <aside onClick={e => e.stopPropagation()} className="psm-cart-drawer">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #334155', paddingBottom: '14px' }}>
                 <h3 style={{ color: '#fff', margin: 0, fontSize: '18px' }}>🛒 Cursos Seleccionados ({carrito.length})</h3>
                 <button onClick={() => setCarritoAbierto(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '20px', cursor: 'pointer' }}>✕</button>
@@ -2232,7 +2351,14 @@ export default function App() {
                   <div style={{ flex: 1, overflowY: 'auto', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     {carrito.map(item => (
                       <div key={item.id} style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#0f172a', padding: '10px', borderRadius: '8px' }}>
-                        <img src={item.imagen_url} alt={item.titulo} style={{ width: '55px', height: '42px', objectFit: 'cover', borderRadius: '6px' }} />
+                        <img
+                          src={item.imagen_url}
+                          alt={item.titulo}
+                          onError={(e) => {
+                            if (e.currentTarget.src !== DEFAULT_CURSO_IMG) e.currentTarget.src = DEFAULT_CURSO_IMG;
+                          }}
+                          style={{ width: '55px', height: '42px', objectFit: 'cover', borderRadius: '6px' }}
+                        />
                         <div style={{ flex: 1 }}>
                           <h4 style={{ color: '#fff', margin: '0 0 4px 0', fontSize: '13px' }}>{item.titulo}</h4>
                           <span style={{ color: '#34d399', fontSize: '13px', fontWeight: 'bold' }}>S/ {Number(item.precio).toFixed(2)}</span>
@@ -2263,8 +2389,8 @@ export default function App() {
 
         {/* MODAL DE LOGIN */}
         {mostrarModalLogin && (
-          <div onClick={() => setMostrarModalLogin(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.85)', backdropFilter: 'blur(8px)', zIndex: 300, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px' }}>
-            <div onClick={e => e.stopPropagation()} style={{ background: '#1e293b', border: '1px solid #334155', padding: '34px 26px', borderRadius: '16px', width: '100%', maxWidth: '420px', position: 'relative', boxShadow: '0 25px 50px rgba(0,0,0,0.5)' }}>
+          <div onClick={() => setMostrarModalLogin(false)} className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.85)', backdropFilter: 'blur(8px)', zIndex: 300, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <div onClick={e => e.stopPropagation()} className="psm-modal-card" style={{ background: '#1e293b', border: '1px solid #334155', padding: '34px 26px', borderRadius: '16px', width: '100%', maxWidth: '420px', position: 'relative', boxShadow: '0 25px 50px rgba(0,0,0,0.5)' }}>
               <button onClick={() => setMostrarModalLogin(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer', color: '#94a3b8' }}>✕</button>
               <div style={{ textAlign: 'center', marginBottom: '24px' }}>
                 <h2 style={{ color: '#f8fafc', margin: '0 0 8px 0', fontSize: '24px', fontWeight: '800' }}>Pórtico San Marcos</h2>
@@ -2298,6 +2424,7 @@ export default function App() {
         )}
         {renderModalPrivacidad()}
         {renderModalArchivoTecnico()}
+        {renderToastAviso()}
       </div>
     );
   }
@@ -2484,8 +2611,17 @@ export default function App() {
           display: inline-block;
           animation: psmPulseGreen 1.8s infinite;
         }
-        /* OPTIMIZACIÓN PARA CELULARES */
-        @media (max-width: 1020px) {
+        /* OPTIMIZACIÓN PARA LAPTOPS COMPACTAS, TABLETS Y CELULARES */
+        @media (max-width: 1320px) {
+          .psm-navbar {
+            padding: 12px 18px;
+            gap: 10px;
+          }
+          .psm-nav-links {
+            gap: 10px;
+          }
+        }
+        @media (max-width: 1160px) {
           .psm-navbar {
             padding: 12px 16px;
             flex-direction: column;
@@ -2494,21 +2630,25 @@ export default function App() {
           }
           .psm-brand-row {
             width: 100%;
+            gap: 10px;
           }
           .psm-hamburger {
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            flex-shrink: 0;
           }
           .psm-nav-links {
             display: none;
             width: 100%;
             flex-direction: column;
             align-items: stretch;
-            gap: 10px;
+            gap: 8px;
             margin-top: 12px;
             padding-top: 12px;
             border-top: 1px solid #1e293b;
+            max-height: 75dvh;
+            overflow-y: auto;
           }
           .psm-nav-links.abierto {
             display: flex;
@@ -2527,17 +2667,21 @@ export default function App() {
             background: #0f172a;
             padding: 10px 14px !important;
             border-radius: 8px;
+            flex-wrap: wrap;
+            gap: 10px !important;
           }
+        }
+        @media (max-width: 1020px) {
           .psm-hero-wrapper {
             flex-direction: column;
-            padding: 24px 18px 54px 18px;
+            padding: 28px 22px 54px 22px;
             min-height: auto;
             text-align: center;
-            gap: 20px;
+            gap: 22px;
             border-radius: 16px;
           }
           .psm-hero-title {
-            font-size: 24px;
+            font-size: clamp(22px, 4.5vw, 30px);
             margin: 12px 0;
           }
           .psm-hero-stats {
@@ -2548,20 +2692,46 @@ export default function App() {
             justify-content: center;
           }
           .psm-hero-image-box img {
-            height: 200px;
-            max-width: 100%;
+            height: 235px;
+            max-width: 560px;
           }
           .psm-chat-grid {
             grid-template-columns: 1fr;
             min-height: auto;
           }
           .psm-chat-sidebar {
-            height: 250px;
+            height: 230px;
             border-right: none;
             border-bottom: 1px solid #1e293b;
           }
           .psm-chat-main {
-            height: 460px;
+            height: 440px;
+          }
+        }
+        @media (max-width: 640px) {
+          .psm-navbar {
+            padding: 10px 12px;
+          }
+          .psm-brand-row h2 {
+            font-size: 15px !important;
+          }
+          .psm-hamburger {
+            padding: 7px 10px;
+            font-size: 13px;
+          }
+          .psm-hero-wrapper {
+            padding: 22px 16px 50px 16px;
+            gap: 16px;
+          }
+          .psm-hero-image-box img {
+            height: 175px;
+            max-width: 100%;
+          }
+          .psm-chat-sidebar {
+            height: 210px;
+          }
+          .psm-chat-main {
+            height: 410px;
           }
         }
       `}</style>
@@ -2683,7 +2853,7 @@ export default function App() {
                 {misCursosMatriculados.length === 0 ? (
                   <p style={{ color: '#64748b', fontSize: '14px' }}>Aún no tienes cursos asignados en tu ficha de matrícula. Comunícate con el Administrador por el Chat en Vivo.</p>
                 ) : (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(275px, 1fr))', gap: '16px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(265px, 100%), 1fr))', gap: '16px' }}>
                     {misCursosMatriculados.map(curso => (
                       <div key={curso.id} style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderLeft: '5px solid #2563eb', borderRadius: '10px', padding: '16px' }}>
                         <span style={{ fontSize: '11px', color: '#2563eb', fontWeight: 'bold' }}>{curso.categoria} • {curso.tipo || 'Virtual'}</span>
@@ -2738,13 +2908,15 @@ export default function App() {
 
             {/* BARRA DE FILTROS VIRTUAL / PRESENCIAL */}
             <div style={{ background: '#fff', padding: '16px', borderRadius: '14px', border: '1px solid #cbd5e1', marginBottom: '25px', boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)' }}>
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
-                <button onClick={() => { setModalidadFiltro('virtual'); setVideoActivo(null); setLaboratorioSeleccionado(null); }} style={{ padding: '10px 18px', borderRadius: '8px', border: 'none', fontWeight: 'bold', cursor: 'pointer', backgroundColor: modalidadFiltro === 'virtual' ? '#2563eb' : '#f1f5f9', color: modalidadFiltro === 'virtual' ? '#fff' : '#334155', fontSize: '13px' }}>
-                  Modalidad Virtual ({cursosCatalogo.filter(c => (c.tipo || 'Virtual') === 'Virtual' && (puedeGestionarCursos || c.estado !== 'inactivo')).length})
-                </button>
-                <button onClick={() => { setModalidadFiltro('presencial'); setVideoActivo(null); setLaboratorioSeleccionado(null); }} style={{ padding: '10px 18px', borderRadius: '8px', border: 'none', fontWeight: 'bold', cursor: 'pointer', backgroundColor: modalidadFiltro === 'presencial' ? '#059669' : '#f1f5f9', color: modalidadFiltro === 'presencial' ? '#fff' : '#334155', fontSize: '13px' }}>
-                  Modalidad Presencial ({cursosCatalogo.filter(c => c.tipo === 'Presencial' && (puedeGestionarCursos || c.estado !== 'inactivo')).length})
-                </button>
+              <div className="psm-filter-bar">
+                <div className="psm-filter-tabs">
+                  <button onClick={() => { setModalidadFiltro('virtual'); setVideoActivo(null); setLaboratorioSeleccionado(null); }} style={{ flex: '0 1 auto', padding: '10px 18px', borderRadius: '8px', border: 'none', fontWeight: 'bold', cursor: 'pointer', backgroundColor: modalidadFiltro === 'virtual' ? '#2563eb' : '#f1f5f9', color: modalidadFiltro === 'virtual' ? '#fff' : '#334155', fontSize: '13px' }}>
+                    Modalidad Virtual ({cursosCatalogo.filter(c => (c.tipo || 'Virtual') === 'Virtual' && (puedeGestionarCursos || c.estado !== 'inactivo')).length})
+                  </button>
+                  <button onClick={() => { setModalidadFiltro('presencial'); setVideoActivo(null); setLaboratorioSeleccionado(null); }} style={{ flex: '0 1 auto', padding: '10px 18px', borderRadius: '8px', border: 'none', fontWeight: 'bold', cursor: 'pointer', backgroundColor: modalidadFiltro === 'presencial' ? '#059669' : '#f1f5f9', color: modalidadFiltro === 'presencial' ? '#fff' : '#334155', fontSize: '13px' }}>
+                    Modalidad Presencial ({cursosCatalogo.filter(c => c.tipo === 'Presencial' && (puedeGestionarCursos || c.estado !== 'inactivo')).length})
+                  </button>
+                </div>
                 <input
                   type="text"
                   placeholder="🔍 Buscar clase o profesor..."
@@ -2756,7 +2928,7 @@ export default function App() {
                       registrarPalabraClaveBuscada(e.target.value);
                     }
                   }}
-                  style={{ flex: 1, minWidth: '220px', padding: '10px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px', boxSizing: 'border-box' }}
+                  style={{ flex: 1, minWidth: 'min(220px, 100%)', padding: '10px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px', boxSizing: 'border-box' }}
                 />
               </div>
             </div>
@@ -2774,71 +2946,93 @@ export default function App() {
             )}
 
             <div className="courses-grid-focus">
-              {clasesInternasFiltradas.map((item) => {
-                const esVirtual = (item.tipo || 'Virtual') === 'Virtual';
-                const estaInactivo = item.estado === 'inactivo';
-                return (
-                  <div key={item.id} className="focus-card-item" style={{ opacity: estaInactivo ? 0.65 : 1 }}>
-                    <div className="card-image-wrapper">
-                      <img src={item.imagen_url} alt={item.titulo} />
-                      <span className="badge-status" style={{ background: estaInactivo ? '#ef4444' : '#10b981' }}>{estaInactivo ? 'Deshabilitado' : 'Habilitado'}</span>
-                    </div>
-                    <div className="card-body-content">
-                      <h3>{item.titulo}</h3>
-                      <p>{item.descripcion}</p>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px', color: '#475569', marginBottom: '15px' }}>
-                        <span><strong>Horario:</strong> {item.horario || 'Por definir'}</span>
-                        <span><strong>Docente:</strong> {item.instructor || 'Staff Académico'}</span>
-                        <span><strong>Precio Tienda:</strong> S/ {Number(item.precio || 100).toFixed(2)}</span>
+              {clasesInternasFiltradas.length === 0 ? (
+                <div style={{ gridColumn: '1 / -1', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '14px', padding: '36px 20px', textAlign: 'center' }}>
+                  <h3 style={{ margin: '0 0 8px 0', color: '#0f172a', fontSize: '17px' }}>No hay cursos que coincidan con tu búsqueda</h3>
+                  <p style={{ margin: '0 0 16px 0', color: '#64748b', fontSize: '13px' }}>
+                    Prueba buscando otro tema o docente, o cambia entre modalidad Virtual y Presencial.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setBusqueda('')}
+                    style={{ background: '#2563eb', color: '#fff', border: 'none', padding: '9px 18px', borderRadius: '8px', fontWeight: 'bold', fontSize: '13px', cursor: 'pointer' }}
+                  >
+                    Limpiar búsqueda
+                  </button>
+                </div>
+              ) : (
+                clasesInternasFiltradas.map((item) => {
+                  const esVirtual = (item.tipo || 'Virtual') === 'Virtual';
+                  const estaInactivo = item.estado === 'inactivo';
+                  return (
+                    <div key={item.id} className="focus-card-item" style={{ opacity: estaInactivo ? 0.65 : 1 }}>
+                      <div className="card-image-wrapper" style={{ background: '#0f172a' }}>
+                        <img
+                          src={item.imagen_url}
+                          alt={item.titulo}
+                          onError={(e) => {
+                            if (e.currentTarget.src !== DEFAULT_CURSO_IMG) e.currentTarget.src = DEFAULT_CURSO_IMG;
+                          }}
+                        />
+                        <span className="badge-status" style={{ background: estaInactivo ? '#ef4444' : '#10b981' }}>{estaInactivo ? 'Deshabilitado' : 'Habilitado'}</span>
                       </div>
-
-                      {/* GRABACIÓN Y ZOOM / SEDE DISPONIBLE PARA ESTUDIANTES, DOCENTES Y ADMIN */}
-                      <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
-                        {esVirtual ? (
-                          <>
-                            <button className="card-action-btn" style={{ flex: 1 }} onClick={() => solicitarAccesoCursoPrivado(item, 'grabacion')}>Grabación</button>
-                            <button className="card-action-btn" style={{ flex: 1, backgroundColor: '#10b981' }} onClick={() => solicitarAccesoCursoPrivado(item, 'zoom')}>Zoom</button>
-                          </>
-                        ) : (
-                          <button className="card-action-btn" onClick={() => solicitarAccesoCursoPrivado(item, 'sede')} style={{ backgroundColor: '#059669', width: '100%' }}>Ver Sede</button>
-                        )}
-                      </div>
-
-                      {/* EVALUACIÓN Y ENTREGA DE ARCHIVOS EXCLUSIVO PARA ESTUDIANTES */}
-                      {esAlumno && (
-                        <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
-                          <button onClick={() => abrirEvaluacionSegura(item)} style={{ flex: 1, background: '#0f172a', color: '#38bdf8', border: '1px solid #334155', padding: '7px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', cursor: 'pointer' }}>
-                            📝 Evaluación
-                          </button>
-                          <button onClick={() => { setModalSubirArchivoCurso(item); setEstadoValidacionArchivo(null); }} style={{ flex: 1, background: '#f1f5f9', color: '#0f172a', border: '1px solid #cbd5e1', padding: '7px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', cursor: 'pointer' }}>
-                            📎 Subir Archivo
-                          </button>
+                      <div className="card-body-content">
+                        <h3>{item.titulo}</h3>
+                        <p>{item.descripcion}</p>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px', color: '#475569', marginBottom: '15px' }}>
+                          <span><strong>Horario:</strong> {item.horario || 'Por definir'}</span>
+                          <span><strong>Docente:</strong> {item.instructor || 'Staff Académico'}</span>
+                          <span><strong>Precio Tienda:</strong> S/ {Number(item.precio || 100).toFixed(2)}</span>
                         </div>
-                      )}
 
-                      {/* HABILITAR / DESHABILITAR CURSO PARA DOCENTES Y ADMIN */}
-                      {puedeGestionarCursos && (
-                        <div style={{ display: 'flex', gap: '6px', marginTop: '10px' }}>
-                          <button onClick={() => handleToggleEstadoCurso(item)} style={{ flex: 1, padding: '8px', borderRadius: '6px', border: 'none', fontWeight: 'bold', fontSize: '12px', cursor: 'pointer', background: estaInactivo ? '#dcfce7' : '#fee2e2', color: estaInactivo ? '#166534' : '#991b1b' }}>
-                            {estaInactivo ? '✓ Habilitar Curso en Tienda' : '✕ Deshabilitar Curso'}
-                          </button>
-                          {item.esPersonalizado && (
-                            <button
-                              type="button"
-                              onClick={() => handleEliminarCursoPersonalizado(item)}
-                              aria-label={`Eliminar curso ${item.titulo}`}
-                              title="Eliminar curso agregado"
-                              style={{ padding: '8px 10px', borderRadius: '6px', border: '1px solid #fecaca', fontWeight: 'bold', fontSize: '12px', cursor: 'pointer', background: '#fff1f2', color: '#be123c' }}
-                            >
-                              🗑️
-                            </button>
+                        {/* GRABACIÓN Y ZOOM / SEDE DISPONIBLE PARA ESTUDIANTES, DOCENTES Y ADMIN */}
+                        <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
+                          {esVirtual ? (
+                            <>
+                              <button className="card-action-btn" style={{ flex: 1 }} onClick={() => solicitarAccesoCursoPrivado(item, 'grabacion')}>Grabación</button>
+                              <button className="card-action-btn" style={{ flex: 1, backgroundColor: '#10b981' }} onClick={() => solicitarAccesoCursoPrivado(item, 'zoom')}>Zoom</button>
+                            </>
+                          ) : (
+                            <button className="card-action-btn" onClick={() => solicitarAccesoCursoPrivado(item, 'sede')} style={{ backgroundColor: '#059669', width: '100%' }}>Ver Sede</button>
                           )}
                         </div>
-                      )}
+
+                        {/* EVALUACIÓN Y ENTREGA DE ARCHIVOS EXCLUSIVO PARA ESTUDIANTES */}
+                        {esAlumno && (
+                          <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
+                            <button onClick={() => abrirEvaluacionSegura(item)} style={{ flex: 1, background: '#0f172a', color: '#38bdf8', border: '1px solid #334155', padding: '7px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', cursor: 'pointer' }}>
+                              📝 Evaluación
+                            </button>
+                            <button onClick={() => { setModalSubirArchivoCurso(item); setEstadoValidacionArchivo(null); }} style={{ flex: 1, background: '#f1f5f9', color: '#0f172a', border: '1px solid #cbd5e1', padding: '7px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', cursor: 'pointer' }}>
+                              📎 Subir Archivo
+                            </button>
+                          </div>
+                        )}
+
+                        {/* HABILITAR / DESHABILITAR CURSO PARA DOCENTES Y ADMIN */}
+                        {puedeGestionarCursos && (
+                          <div style={{ display: 'flex', gap: '6px', marginTop: '10px' }}>
+                            <button onClick={() => handleToggleEstadoCurso(item)} style={{ flex: 1, padding: '8px', borderRadius: '6px', border: 'none', fontWeight: 'bold', fontSize: '12px', cursor: 'pointer', background: estaInactivo ? '#dcfce7' : '#fee2e2', color: estaInactivo ? '#166534' : '#991b1b' }}>
+                              {estaInactivo ? '✓ Habilitar Curso en Tienda' : '✕ Deshabilitar Curso'}
+                            </button>
+                            {item.esPersonalizado && (
+                              <button
+                                type="button"
+                                onClick={() => handleEliminarCursoPersonalizado(item)}
+                                aria-label={`Eliminar curso ${item.titulo}`}
+                                title="Eliminar curso agregado"
+                                style={{ padding: '8px 10px', borderRadius: '6px', border: '1px solid #fecaca', fontWeight: 'bold', fontSize: '12px', cursor: 'pointer', background: '#fff1f2', color: '#be123c' }}
+                              >
+                                🗑️
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })
+              )}
             </div>
           </div>
         </div>
@@ -2850,10 +3044,17 @@ export default function App() {
               <div style={{ borderBottom: '2px solid #cbd5e1', paddingBottom: '12px', marginBottom: '25px' }}>
                 <h2 style={{ fontSize: '22px', color: '#0f172a', margin: 0, fontWeight: '800' }}>DOCENTES & INSTRUCTORES</h2>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))', gap: '20px' }}>
                 {docentesDestacados.map(docente => (
                   <div key={docente.id} style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #cbd5e1', overflow: 'hidden', textAlign: 'center', boxShadow: '0 6px 16px rgba(15, 23, 42, 0.05)' }}>
-                    <img src={docente.foto} alt={docente.nombre} style={{ width: '100%', height: '180px', objectFit: 'cover' }} />
+                    <img
+                      src={docente.foto}
+                      alt={docente.nombre}
+                      onError={(e) => {
+                        if (e.currentTarget.src !== DEFAULT_CURSO_IMG) e.currentTarget.src = DEFAULT_CURSO_IMG;
+                      }}
+                      style={{ width: '100%', height: '200px', objectFit: 'cover', objectPosition: 'top' }}
+                    />
                     <div style={{ padding: '15px' }}>
                       <h3 style={{ margin: '0 0 5px 0', fontSize: '15px', color: '#1e293b', fontWeight: 'bold' }}>{docente.nombre}</h3>
                       <p style={{ margin: '0 0 10px 0', fontSize: '12px', color: '#2563eb', fontWeight: 'bold' }}>{docente.especialidad}</p>
@@ -2895,10 +3096,17 @@ export default function App() {
               </div>
             )}
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '20px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(235px, 100%), 1fr))', gap: '20px' }}>
               {listaLibros.map((libro) => (
                 <div key={libro.id} style={{ background: '#fff', borderRadius: '14px', border: '1px solid #cbd5e1', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: '0 6px 16px rgba(15, 23, 42, 0.05)' }}>
-                  <img src={libro.portada} alt={libro.titulo} style={{ width: '100%', height: '210px', objectFit: 'cover' }} />
+                  <img
+                    src={libro.portada}
+                    alt={libro.titulo}
+                    onError={(e) => {
+                      if (e.currentTarget.src !== DEFAULT_LIBRO_PORTADA) e.currentTarget.src = DEFAULT_LIBRO_PORTADA;
+                    }}
+                    style={{ width: '100%', height: '210px', objectFit: 'cover' }}
+                  />
                   <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                     <span style={{ fontSize: '11px', color: '#2563eb', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: '6px' }}>{libro.modulo || libro.categoria}</span>
                     <h3 style={{ fontSize: '15px', color: '#0f172a', margin: '0 0 8px 0', fontWeight: 'bold' }}>{libro.titulo}</h3>
@@ -3092,6 +3300,7 @@ export default function App() {
                       return (
                         <div
                           key={m.id || idx}
+                          className="psm-chat-msg-bubble"
                           style={{
                             alignSelf: esMio ? 'flex-end' : 'flex-start',
                             maxWidth: '78%',
@@ -3136,18 +3345,18 @@ export default function App() {
                     />
                     {estadoEnvioMsg && <span style={{ fontSize: '12px', color: '#34d399', fontWeight: 'bold' }}>{estadoEnvioMsg}</span>}
                   </div>
-                  <div style={{ display: 'flex', gap: '10px' }}>
+                  <div className="psm-chat-input-row" style={{ display: 'flex', gap: '10px' }}>
                     <input
                       type="text"
                       placeholder={`Escribe un mensaje para @${contactoActivoChat}...`}
                       value={contenidoMsg}
                       onChange={e => setContenidoMsg(e.target.value)}
                       required
-                      style={{ flex: 1, padding: '12px 14px', borderRadius: '10px', border: '1px solid #334155', background: '#0f172a', color: '#fff', fontSize: '14px', outline: 'none' }}
+                      style={{ flex: 1, minWidth: 0, padding: '12px 14px', borderRadius: '10px', border: '1px solid #334155', background: '#0f172a', color: '#fff', fontSize: '14px', outline: 'none' }}
                     />
                     <button
                       type="submit"
-                      style={{ background: '#2563eb', color: '#fff', border: 'none', padding: '0 20px', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer', fontSize: '14px', whiteSpace: 'nowrap' }}
+                      style={{ background: '#2563eb', color: '#fff', border: 'none', padding: '0 20px', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer', fontSize: '14px', whiteSpace: 'nowrap', flexShrink: 0 }}
                     >
                       Enviar ➤
                     </button>
@@ -3164,22 +3373,22 @@ export default function App() {
         {esAdmin && (
           <div ref={seccionSeoAnalyticsRef} style={{ width: '100%', scrollMarginTop: '90px' }}>
             <div className="dashboard-container">
-              <div style={{ background: 'linear-gradient(180deg, #0b1120 0%, #0f172a 100%)', color: '#f8fafc', borderRadius: '20px', padding: '28px', border: '1px solid #1e293b', boxShadow: '0 22px 45px rgba(2, 6, 23, 0.4)' }}>
+              <div className="psm-dark-panel" style={{ background: 'linear-gradient(180deg, #0b1120 0%, #0f172a 100%)', color: '#f8fafc', borderRadius: '20px', border: '1px solid #1e293b', boxShadow: '0 22px 45px rgba(2, 6, 23, 0.4)' }}>
                 
                 {/* CABECERA EJECUTIVA CON VISOR INTEGRADO (SIN VENTANAS NEGRAS EXTERNAS) */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #1e293b', paddingBottom: '18px', marginBottom: '22px', flexWrap: 'wrap', gap: '14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                    <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'linear-gradient(135deg, rgba(37,99,235,0.25), rgba(56,189,248,0.15))', border: '1px solid rgba(56, 189, 248, 0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px' }}>
+                    <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'linear-gradient(135deg, rgba(37,99,235,0.25), rgba(56,189,248,0.15))', border: '1px solid rgba(56, 189, 248, 0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0 }}>
                       📈
                     </div>
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '3px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '3px', flexWrap: 'wrap' }}>
                         <span style={{ background: 'rgba(16,185,129,0.15)', color: '#34d399', border: '1px solid rgba(16,185,129,0.35)', padding: '2px 8px', borderRadius: '99px', fontSize: '10px', fontWeight: 'bold', textTransform: 'uppercase' }}>
                           ✓ Infraestructura Verificada en Producción
                         </span>
                         <span className="psm-live-dot" title="Sincronizado con dataLayer" />
                       </div>
-                      <h2 style={{ margin: 0, fontSize: '20px', color: '#fff', fontWeight: '800' }}>
+                      <h2 style={{ margin: 0, fontSize: 'clamp(16px, 2.5vw, 20px)', color: '#fff', fontWeight: '800' }}>
                         CENTRO EJECUTIVO DE POSICIONAMIENTO DIGITAL & ANALÍTICA WEB
                       </h2>
                     </div>
@@ -3206,7 +3415,7 @@ export default function App() {
                 </div>
 
                 {/* 3 TARJETAS KPI EJECUTIVAS CON MÉTRICAS VISUALES */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px', marginBottom: '22px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(250px, 100%), 1fr))', gap: '16px', marginBottom: '22px' }}>
                   
                   {/* KPI 1: GOOGLE TAG MANAGER & GA4 */}
                   <div
@@ -3295,7 +3504,7 @@ export default function App() {
                       onClick={() => setVistaSeoActiva(tab.id)}
                       style={{
                         flex: 1,
-                        minWidth: '185px',
+                        minWidth: 'min(175px, 100%)',
                         padding: '10px 14px',
                         borderRadius: '8px',
                         border: 'none',
@@ -3313,11 +3522,11 @@ export default function App() {
                 </div>
 
                 {/* CONTENIDO DINÁMICO SEGÚN LA PESTAÑA ACTIVA */}
-                <div style={{ display: 'grid', gridTemplateColumns: vistaSeoActiva === 'todo' ? 'repeat(auto-fit, minmax(350px, 1fr))' : '1fr', gap: '18px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: vistaSeoActiva === 'todo' ? 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))' : '1fr', gap: '18px' }}>
                   
                   {/* MÓDULO A: GRÁFICO DE BARRAS DE PALABRAS CLAVE + CONTROL EN VIVO */}
                   {(vistaSeoActiva === 'todo' || vistaSeoActiva === 'keywords') && (
-                    <div style={{ background: '#161f33', border: '1px solid #334155', borderRadius: '16px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                    <div style={{ background: '#161f33', border: '1px solid #334155', borderRadius: '16px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px', minWidth: 0 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                         <div>
                           <h4 style={{ margin: 0, fontSize: '15px', color: '#38bdf8' }}>
@@ -3327,7 +3536,7 @@ export default function App() {
                             Conectado en tiempo real al buscador de la tienda y del aula virtual
                           </span>
                         </div>
-                        <div style={{ display: 'flex', gap: '6px' }}>
+                        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                           <button
                             type="button"
                             onClick={() => alternarModoContadoresKeywords(true)}
@@ -3347,15 +3556,15 @@ export default function App() {
                       </div>
 
                       {/* PROBADOR INTERACTIVO DE PALABRAS CLAVE PARA DEMOSTRAR AL SUPERIOR */}
-                      <form onSubmit={handleProbarKeywordEnVivo} style={{ display: 'flex', gap: '8px' }}>
+                      <form onSubmit={handleProbarKeywordEnVivo} className="psm-seo-sim-form" style={{ display: 'flex', gap: '8px' }}>
                         <input
                           type="text"
                           placeholder="Simular búsqueda de usuario en vivo (ej: robótica, plc, esp32)..."
                           value={keywordSimuladaInput}
                           onChange={e => setKeywordSimuladaInput(e.target.value)}
-                          style={{ flex: 1, padding: '10px 12px', borderRadius: '8px', border: '1px solid #334155', background: '#0f172a', color: '#fff', fontSize: '12px', outline: 'none' }}
+                          style={{ flex: 1, minWidth: 0, padding: '10px 12px', borderRadius: '8px', border: '1px solid #334155', background: '#0f172a', color: '#fff', fontSize: '12px', outline: 'none' }}
                         />
-                        <button type="submit" style={{ background: '#059669', color: '#fff', border: 'none', padding: '0 16px', borderRadius: '8px', fontWeight: 'bold', fontSize: '12px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                        <button type="submit" style={{ background: '#059669', color: '#fff', border: 'none', padding: '10px 16px', borderRadius: '8px', fontWeight: 'bold', fontSize: '12px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                           + Registrar Búsqueda
                         </button>
                       </form>
@@ -3475,8 +3684,8 @@ export default function App() {
 
                   {/* MÓDULO C: FICHA VISUAL GOOGLE BUSINESS PROFILE + ÁRBOL DE SITEMAP XML */}
                   {(vistaSeoActiva === 'todo' || vistaSeoActiva === 'local') && (
-                    <div style={{ background: '#161f33', border: '1px solid #334155', borderRadius: '14px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px', gridColumn: vistaSeoActiva === 'todo' ? '1 / -1' : 'auto' }}>
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '16px' }}>
+                    <div style={{ background: '#161f33', border: '1px solid #334155', borderRadius: '14px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px', gridColumn: vistaSeoActiva === 'todo' ? '1 / -1' : 'auto', minWidth: 0 }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(265px, 100%), 1fr))', gap: '16px' }}>
                         
                         {/* TARJETA ESTILO GOOGLE MAPS / BUSINESS PROFILE */}
                         <div style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: '12px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}>
@@ -3555,10 +3764,10 @@ export default function App() {
         {esAdmin && (
           <div ref={seccionSeguridadRef} style={{ width: '100%', scrollMarginTop: '90px' }}>
             <div className="dashboard-container">
-              <div style={{ background: '#0f172a', color: '#f8fafc', borderRadius: '18px', padding: '26px', border: '1px solid #1e293b', boxShadow: '0 14px 32px rgba(15, 23, 42, 0.2)' }}>
+              <div className="psm-dark-panel" style={{ background: '#0f172a', color: '#f8fafc', borderRadius: '18px', border: '1px solid #1e293b', boxShadow: '0 14px 32px rgba(15, 23, 42, 0.2)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #1e293b', paddingBottom: '14px', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
                   <div>
-                    <h2 style={{ margin: 0, fontSize: '20px', color: '#38bdf8', fontWeight: '800' }}>🛡️ MATRIZ DE PROTECCIÓN Y AUDITORÍA EN SERVIDOR (SOLO ADMIN)</h2>
+                    <h2 style={{ margin: 0, fontSize: 'clamp(16px, 2.5vw, 20px)', color: '#38bdf8', fontWeight: '800' }}>🛡️ MATRIZ DE PROTECCIÓN Y AUDITORÍA EN SERVIDOR (SOLO ADMIN)</h2>
                     <span style={{ fontSize: '12px', color: '#94a3b8' }}>Monitoreo en vivo de los 7 controles de arquitectura cliente-servidor en Backend</span>
                   </div>
                   <span style={{ background: 'rgba(16, 185, 129, 0.15)', border: '1px solid #10b981', color: '#34d399', padding: '6px 12px', borderRadius: '99px', fontSize: '12px', fontWeight: 'bold' }}>
@@ -3566,7 +3775,7 @@ export default function App() {
                   </span>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(245px, 100%), 1fr))', gap: '12px' }}>
                   {[
                     { riesgo: 'Compartir enlaces de cursos privados', proteccion: 'Validación de matrícula en servidor (/api/seguridad/acceso-curso)' },
                     { riesgo: 'Descargar PDF sin autorización', proteccion: 'Descargas mediante enlaces temporales (/api/seguridad/enlace-pdf-temporal)' },
@@ -3662,7 +3871,7 @@ export default function App() {
               )}
 
               <form onSubmit={handleAsignarCursoAlumno} style={{ background: '#fff', padding: '18px', borderRadius: '12px', border: '1px solid #cbd5e1', marginBottom: '24px', display: 'flex', gap: '12px', alignItems: 'flex-end', flexWrap: 'wrap' }}>
-                <div style={{ flex: 1, minWidth: '200px' }}>
+                <div style={{ flex: 1, minWidth: 'min(200px, 100%)' }}>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: '#334155', marginBottom: '6px' }}>Estudiante:</label>
                   <select value={alumnoSeleccionadoMatricula} onChange={e => setAlumnoSeleccionadoMatricula(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
                     <option value="">-- Seleccionar alumno --</option>
@@ -3671,15 +3880,16 @@ export default function App() {
                     ))}
                   </select>
                 </div>
-                <div style={{ flex: 2, minWidth: '240px' }}>
+                <div style={{ flex: 2, minWidth: 'min(240px, 100%)' }}>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: '#334155', marginBottom: '6px' }}>Curso a asignar:</label>
                   <select value={cursoSeleccionadoMatricula} onChange={e => setCursoSeleccionadoMatricula(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
                     {cursosCatalogo.map(c => <option key={c.id} value={c.id}>{c.titulo}</option>)}
                   </select>
                 </div>
-                <button type="submit" style={{ background: '#059669', color: '#fff', border: 'none', padding: '11px 20px', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>+ Matricular Estudiante</button>
+                <button type="submit" className="psm-matricula-submit" style={{ background: '#059669', color: '#fff', border: 'none', padding: '11px 20px', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>+ Matricular Estudiante</button>
               </form>
 
+              <div className="psm-scroll-hint">↔ Desliza horizontalmente la tabla para ver todas las columnas y acciones</div>
               <div className="table-responsive-wrapper">
                 <table style={{ width: '100%', minWidth: '720px', borderCollapse: 'collapse', textAlign: 'left' }}>
                   <thead>
@@ -3731,36 +3941,42 @@ export default function App() {
 
       {/* MODAL DE EVALUACIÓN PARA ESTUDIANTES */}
       {modalEvaluacionCurso && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.8)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999, padding: '20px' }}>
-          <div style={{ background: '#fff', width: '100%', maxWidth: '580px', maxHeight: '90vh', overflowY: 'auto', padding: '26px', borderRadius: '16px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-              <h3 style={{ margin: 0, color: '#0f172a' }}>📝 Evaluación Académica: {modalEvaluacionCurso.titulo}</h3>
-              <button onClick={() => setModalEvaluacionCurso(null)} style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold' }}>Cerrar ✕</button>
+        <div className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.8)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999 }}>
+          <div className="psm-modal-card" style={{ background: '#fff', width: '100%', maxWidth: '580px', padding: '26px', borderRadius: '16px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '12px' }}>
+              <h3 style={{ margin: 0, color: '#0f172a', fontSize: 'clamp(16px, 3vw, 19px)' }}>📝 Evaluación Académica: {modalEvaluacionCurso.titulo}</h3>
+              <button onClick={() => setModalEvaluacionCurso(null)} style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', flexShrink: 0 }}>Cerrar ✕</button>
             </div>
             <p style={{ fontSize: '12px', color: '#475569', margin: '0 0 16px 0' }}>
               Selecciona la alternativa correcta para cada pregunta y envía tu evaluación para obtener tu calificación oficial.
             </p>
             <form onSubmit={enviarEvaluacionAlServidor} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              {preguntasExamen.map(preg => (
-                <div key={preg.id} style={{ background: '#f8fafc', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1' }}>
-                  <strong style={{ display: 'block', fontSize: '13px', color: '#0f172a', marginBottom: '10px' }}>{preg.pregunta}</strong>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    {preg.opciones.map(op => (
-                      <label key={op.id} style={{ fontSize: '13px', color: '#334155', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <input
-                          type="radio"
-                          name={preg.id}
-                          value={op.id}
-                          checked={respuestasExamen[preg.id] === op.id}
-                          onChange={() => setRespuestasExamen({ ...respuestasExamen, [preg.id]: op.id })}
-                          required
-                        />
-                        <span><strong>{op.id})</strong> {op.texto}</span>
-                      </label>
-                    ))}
-                  </div>
+              {preguntasExamen.length === 0 ? (
+                <div style={{ background: '#f8fafc', padding: '18px', borderRadius: '10px', border: '1px solid #cbd5e1', textAlign: 'center', color: '#475569', fontSize: '13px' }}>
+                  ⏳ Cargando banco de preguntas desde el servidor...
                 </div>
-              ))}
+              ) : (
+                preguntasExamen.map(preg => (
+                  <div key={preg.id} style={{ background: '#f8fafc', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1' }}>
+                    <strong style={{ display: 'block', fontSize: '13px', color: '#0f172a', marginBottom: '10px' }}>{preg.pregunta}</strong>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      {preg.opciones.map(op => (
+                        <label key={op.id} style={{ fontSize: '13px', color: '#334155', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <input
+                            type="radio"
+                            name={preg.id}
+                            value={op.id}
+                            checked={respuestasExamen[preg.id] === op.id}
+                            onChange={() => setRespuestasExamen({ ...respuestasExamen, [preg.id]: op.id })}
+                            required
+                          />
+                          <span><strong>{op.id})</strong> {op.texto}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                ))
+              )}
 
               {resultadoExamenServidor && (
                 <div style={{ padding: '14px', borderRadius: '10px', background: resultadoExamenServidor.aprobado ? '#dcfce7' : '#fee2e2', color: resultadoExamenServidor.aprobado ? '#166534' : '#991b1b', fontWeight: 'bold', fontSize: '13px' }}>
@@ -3768,7 +3984,11 @@ export default function App() {
                 </div>
               )}
 
-              <button type="submit" style={{ background: '#2563eb', color: '#fff', padding: '12px', borderRadius: '8px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
+              <button
+                type="submit"
+                disabled={preguntasExamen.length === 0}
+                style={{ background: preguntasExamen.length === 0 ? '#94a3b8' : '#2563eb', color: '#fff', padding: '12px', borderRadius: '8px', border: 'none', fontWeight: 'bold', cursor: preguntasExamen.length === 0 ? 'not-allowed' : 'pointer' }}
+              >
                 Finalizar y Enviar Evaluación
               </button>
             </form>
@@ -3778,11 +3998,11 @@ export default function App() {
 
       {/* MODAL DE SUBIDA DE ARCHIVO PARA ESTUDIANTES */}
       {modalSubirArchivoCurso && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.8)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999, padding: '20px' }}>
-          <div style={{ background: '#fff', width: '100%', maxWidth: '500px', padding: '26px', borderRadius: '16px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-              <h3 style={{ margin: 0, color: '#0f172a' }}>📎 Entregar Informe: {modalSubirArchivoCurso.titulo}</h3>
-              <button onClick={() => setModalSubirArchivoCurso(null)} style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold' }}>Cerrar ✕</button>
+        <div className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.8)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999 }}>
+          <div className="psm-modal-card" style={{ background: '#fff', width: '100%', maxWidth: '500px', padding: '26px', borderRadius: '16px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '12px' }}>
+              <h3 style={{ margin: 0, color: '#0f172a', fontSize: 'clamp(16px, 3vw, 19px)' }}>📎 Entregar Informe: {modalSubirArchivoCurso.titulo}</h3>
+              <button onClick={() => setModalSubirArchivoCurso(null)} style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', flexShrink: 0 }}>Cerrar ✕</button>
             </div>
             <p style={{ fontSize: '12px', color: '#475569', lineHeight: '1.5' }}>
               Formatos permitidos: <strong>.pdf, .docx, .zip, .ino, .py, .cpp, .png, .jpg</strong> (Tamaño máximo: 5 MB).
@@ -3812,8 +4032,8 @@ export default function App() {
 
       {/* MODAL DE NUEVO CURSO (ADMIN Y DOCENTE) */}
       {modalNuevoCurso && (
-        <div role="dialog" aria-modal="true" aria-label="Añadir Nuevo Curso" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999, padding: '20px' }}>
-          <div style={{ background: '#fff', width: '100%', maxWidth: '520px', maxHeight: '90vh', overflowY: 'auto', padding: '25px', borderRadius: '14px' }}>
+        <div role="dialog" aria-modal="true" aria-label="Añadir Nuevo Curso" className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999 }}>
+          <div className="psm-modal-card" style={{ background: '#fff', width: '100%', maxWidth: '520px', padding: '25px', borderRadius: '14px' }}>
             <h3 style={{ margin: '0 0 15px 0', color: '#0f172a' }}>Añadir Nuevo Curso</h3>
             {errorCursoForm && (
               <div style={{ background: '#fee2e2', color: '#991b1b', padding: '10px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', marginBottom: '12px' }}>
@@ -3821,22 +4041,22 @@ export default function App() {
               </div>
             )}
             <form onSubmit={handleCrearCursoBD} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <input type="text" placeholder="Título del curso" value={nuevoCursoForm.titulo} onChange={e => setNuevoCursoForm({...nuevoCursoForm, titulo: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
-              <div style={{ display: 'flex', gap: '10px' }}>
-                <input type="text" placeholder="Categoría" value={nuevoCursoForm.categoria} onChange={e => setNuevoCursoForm({...nuevoCursoForm, categoria: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', flex: 1 }} />
-                <input type="number" placeholder="Precio (S/)" value={nuevoCursoForm.precio} onChange={e => setNuevoCursoForm({...nuevoCursoForm, precio: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', flex: 1 }} />
+              <input type="text" placeholder="Título del curso" value={nuevoCursoForm.titulo} onChange={e => setNuevoCursoForm({...nuevoCursoForm, titulo: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', width: '100%' }} />
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <input type="text" placeholder="Categoría" value={nuevoCursoForm.categoria} onChange={e => setNuevoCursoForm({...nuevoCursoForm, categoria: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', flex: 1, minWidth: 'min(160px, 100%)' }} />
+                <input type="number" placeholder="Precio (S/)" value={nuevoCursoForm.precio} onChange={e => setNuevoCursoForm({...nuevoCursoForm, precio: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', flex: 1, minWidth: 'min(140px, 100%)' }} />
               </div>
-              <textarea rows="2" placeholder="Descripción breve" value={nuevoCursoForm.descripcion} onChange={e => setNuevoCursoForm({...nuevoCursoForm, descripcion: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
-              <div style={{ display: 'flex', gap: '10px' }}>
-                <select value={nuevoCursoForm.tipo} onChange={e => setNuevoCursoForm({...nuevoCursoForm, tipo: e.target.value})} style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', flex: 1 }}>
+              <textarea rows="2" placeholder="Descripción breve" value={nuevoCursoForm.descripcion} onChange={e => setNuevoCursoForm({...nuevoCursoForm, descripcion: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', width: '100%' }} />
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <select value={nuevoCursoForm.tipo} onChange={e => setNuevoCursoForm({...nuevoCursoForm, tipo: e.target.value})} style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', flex: 1, minWidth: 'min(140px, 100%)' }}>
                   <option value="Virtual">Virtual</option>
                   <option value="Presencial">Presencial</option>
                 </select>
-                <input type="text" placeholder="Horario" value={nuevoCursoForm.horario} onChange={e => setNuevoCursoForm({...nuevoCursoForm, horario: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', flex: 1 }} />
+                <input type="text" placeholder="Horario" value={nuevoCursoForm.horario} onChange={e => setNuevoCursoForm({...nuevoCursoForm, horario: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', flex: 1, minWidth: 'min(160px, 100%)' }} />
               </div>
-              <input type="text" placeholder="Instructor" value={nuevoCursoForm.instructor} onChange={e => setNuevoCursoForm({...nuevoCursoForm, instructor: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
-              <input type="text" placeholder="URL de Imagen (opcional)" value={nuevoCursoForm.imagen_url} onChange={e => setNuevoCursoForm({...nuevoCursoForm, imagen_url: e.target.value})} style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
-              <textarea rows="3" placeholder="Temario (un módulo por línea)" value={nuevoCursoForm.temarioTexto} onChange={e => setNuevoCursoForm({...nuevoCursoForm, temarioTexto: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+              <input type="text" placeholder="Instructor" value={nuevoCursoForm.instructor} onChange={e => setNuevoCursoForm({...nuevoCursoForm, instructor: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', width: '100%' }} />
+              <input type="text" placeholder="URL de Imagen (opcional)" value={nuevoCursoForm.imagen_url} onChange={e => setNuevoCursoForm({...nuevoCursoForm, imagen_url: e.target.value})} style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', width: '100%' }} />
+              <textarea rows="3" placeholder="Temario (un módulo por línea)" value={nuevoCursoForm.temarioTexto} onChange={e => setNuevoCursoForm({...nuevoCursoForm, temarioTexto: e.target.value})} required style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', width: '100%' }} />
               <button type="submit" disabled={guardandoCurso} style={{ background: '#2563eb', color: '#fff', padding: '12px', borderRadius: '6px', border: 'none', fontWeight: 'bold', cursor: guardandoCurso ? 'wait' : 'pointer', marginTop: '10px' }}>
                 {guardandoCurso ? 'Guardando Curso...' : 'Guardar Curso'}
               </button>
@@ -3848,8 +4068,8 @@ export default function App() {
 
       {/* MODAL DE NUEVO LIBRO PDF (ADMIN Y DOCENTE - RENDERIZADO EN PC Y CELULAR) */}
       {modalNuevoLibro && (
-        <div role="dialog" aria-modal="true" aria-label="Añadir Nuevo Libro PDF" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999, padding: '20px' }}>
-          <div style={{ background: '#fff', width: '100%', maxWidth: '520px', maxHeight: '90vh', overflowY: 'auto', padding: '25px', borderRadius: '14px' }}>
+        <div role="dialog" aria-modal="true" aria-label="Añadir Nuevo Libro PDF" className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999 }}>
+          <div className="psm-modal-card" style={{ background: '#fff', width: '100%', maxWidth: '520px', padding: '25px', borderRadius: '14px' }}>
             <h3 style={{ margin: '0 0 6px 0', color: '#0f172a' }}>📚 Añadir Nuevo Libro PDF</h3>
             <p style={{ margin: '0 0 14px 0', fontSize: '12px', color: '#64748b' }}>
               Sube un documento PDF desde tu PC o celular (o ingresa una URL) para renderizarlo en el visor interactivo compatible con celulares.
@@ -3982,22 +4202,79 @@ export default function App() {
 
       {/* MODAL DETALLES DE LABORATORIO PRESENCIAL */}
       {laboratorioSeleccionado && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.75)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999, padding: '20px' }}>
-          <div style={{ background: '#fff', maxWidth: '700px', width: '100%', padding: '25px', borderRadius: '16px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '15px' }}>
-              <h3 style={{ margin: 0, color: '#059669' }}>{laboratorioSeleccionado.titulo}</h3>
-              <button onClick={() => setLaboratorioSeleccionado(null)} style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer' }}>Cerrar</button>
+        <div role="dialog" aria-modal="true" aria-label={`Sede presencial: ${laboratorioSeleccionado.titulo}`} onClick={() => setLaboratorioSeleccionado(null)} className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.78)', backdropFilter: 'blur(4px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999 }}>
+          <div onClick={e => e.stopPropagation()} className="psm-modal-card" style={{ background: '#fff', maxWidth: '640px', width: '100%', padding: '24px', borderRadius: '16px', boxShadow: '0 25px 50px rgba(0,0,0,0.4)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '14px' }}>
+              <div>
+                <span style={{ display: 'inline-block', background: '#dcfce7', color: '#166534', padding: '3px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 'bold', marginBottom: '6px' }}>
+                  LABORATORIO PRESENCIAL
+                </span>
+                <h3 style={{ margin: 0, color: '#0f172a', fontSize: '19px' }}>{laboratorioSeleccionado.titulo}</h3>
+              </div>
+              <button type="button" onClick={() => setLaboratorioSeleccionado(null)} style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', flexShrink: 0 }}>Cerrar ✕</button>
             </div>
-            <p>{laboratorioSeleccionado.descripcion}</p>
-            <p><strong>Sede Física:</strong> {laboratorioSeleccionado.enlaceSede} | <strong>Horario:</strong> {laboratorioSeleccionado.horario}</p>
+            <img
+              src={laboratorioSeleccionado.ubicacionImg || laboratorioSeleccionado.imagen_url || DEFAULT_CURSO_IMG}
+              alt={laboratorioSeleccionado.titulo}
+              onError={(e) => {
+                if (e.currentTarget.src !== DEFAULT_CURSO_IMG) e.currentTarget.src = DEFAULT_CURSO_IMG;
+              }}
+              style={{ width: '100%', height: '210px', objectFit: 'cover', borderRadius: '10px', marginBottom: '14px' }}
+            />
+            <p style={{ color: '#475569', fontSize: '14px', lineHeight: '1.55', margin: '0 0 14px 0' }}>{laboratorioSeleccionado.descripcion}</p>
+            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '14px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px', color: '#1e293b', marginBottom: '16px' }}>
+              <div><strong>📍 Sede Física:</strong> {laboratorioSeleccionado.enlaceSede || GBP_DATOS_REALES.direccion}</div>
+              <div><strong>🕒 Horario:</strong> {laboratorioSeleccionado.horario || 'Por definir'}</div>
+              <div><strong>👨‍🏫 Docente:</strong> {laboratorioSeleccionado.instructor || 'Staff Académico'}</div>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', flexWrap: 'wrap' }}>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(GBP_DATOS_REALES.direccion)}`}
+                target="_blank"
+                rel="noreferrer"
+                style={{ background: '#059669', color: '#fff', textDecoration: 'none', padding: '10px 16px', borderRadius: '8px', fontWeight: 'bold', fontSize: '13px' }}
+              >
+                📍 Ver Ubicación en Google Maps ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL CONFIRMAR PAGO DE ORDEN (REEMPLAZA prompt() NATIVO) */}
+      {ordenPendienteConfirmar && (
+        <div role="dialog" aria-modal="true" aria-label="Confirmar pago de orden" onClick={() => setOrdenPendienteConfirmar(null)} className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.72)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999 }}>
+          <div onClick={e => e.stopPropagation()} className="psm-modal-card" style={{ background: '#fff', width: '100%', maxWidth: '420px', padding: '24px', borderRadius: '14px', boxShadow: '0 20px 45px rgba(0,0,0,0.35)' }}>
+            <h3 style={{ margin: '0 0 8px 0', color: '#0f172a' }}>Confirmar Pago de Orden</h3>
+            <p style={{ fontSize: '13px', color: '#475569', margin: '0 0 14px 0' }}>
+              Ingresa el usuario del alumno para activar su matrícula en la orden <strong>{ordenPendienteConfirmar}</strong>:
+            </p>
+            <form onSubmit={ejecutarConfirmacionPagoOrden} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <input
+                type="text"
+                value={alumnoOrdenInput}
+                onChange={e => setAlumnoOrdenInput(e.target.value)}
+                placeholder="Usuario del alumno (ej: dflores)"
+                required
+                style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '14px' }}
+              />
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <button type="submit" style={{ flex: 1, minWidth: '140px', background: '#059669', color: '#fff', border: 'none', padding: '10px', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
+                  ✓ Confirmar y Matricular
+                </button>
+                <button type="button" onClick={() => setOrdenPendienteConfirmar(null)} style={{ flex: 1, minWidth: '100px', background: '#e2e8f0', border: 'none', padding: '10px', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
+                  Cancelar
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
 
       {/* MODAL CREAR / EDITAR USUARIO EN BD */}
       {modalUsuario && (
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999, padding: '20px', boxSizing: 'border-box' }}>
-          <div style={{ background: '#fff', width: '100%', maxWidth: '440px', padding: '25px', borderRadius: '12px' }}>
+        <div className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999 }}>
+          <div className="psm-modal-card" style={{ background: '#fff', width: '100%', maxWidth: '440px', padding: '25px', borderRadius: '12px' }}>
             <h3 style={{ margin: '0 0 15px 0' }}>{modoEdicion ? 'Editar Usuario' : 'Registrar Nuevo Usuario en BD'}</h3>
             {mensajeUserMsg && <p style={{ color: '#ef4444', fontSize: '13px', marginBottom: '12px', fontWeight: 'bold' }}>{mensajeUserMsg}</p>}
             <form onSubmit={handleGuardarUsuario} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -4022,8 +4299,8 @@ export default function App() {
 
       {/* MODAL RESET PASSWORD EN BD */}
       {modalResetPass && (
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999, padding: '20px' }}>
-          <div style={{ background: '#fff', width: '100%', maxWidth: '390px', padding: '25px', borderRadius: '12px' }}>
+        <div className="psm-modal-overlay" style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999 }}>
+          <div className="psm-modal-card" style={{ background: '#fff', width: '100%', maxWidth: '390px', padding: '25px', borderRadius: '12px' }}>
             <h3 style={{ margin: '0 0 8px 0' }}>Restablecer Clave</h3>
             <p style={{ fontSize: '12px', color: '#64748b', marginBottom: '15px' }}>Nueva clave para <strong>{userToReset.usuario}</strong>:</p>
             <form onSubmit={handleResetPassword} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -4039,6 +4316,7 @@ export default function App() {
 
       {/* VISOR EJECUTIVO INTEGRADO DE SITEMAP.XML, ROBOTS.TXT Y SCHEMA JSON-LD */}
       {renderModalArchivoTecnico()}
+      {renderToastAviso()}
     </div>
   );
 }

@@ -15,16 +15,16 @@ app.use(express.json({ limit: '20mb' }));
 // CATÁLOGO DE PRECIOS Y ENLACES PRIVADOS OFICIALES EN SERVIDOR (ANTI-TAMPERING)
 // =========================================================================
 const CURSOS_OFICIALES_SERVIDOR = {
-  1: { titulo: 'Fundamentos de Robótica y Cinemática', precio: 120.00, enlaceSede: 'https://zoom.us/j/9876543210', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
-  2: { titulo: 'Electrónica Aplicada a la Ingeniería', precio: 95.00, enlaceSede: 'Campus Central - Laboratorio de Electrónica', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
-  3: { titulo: 'Arquitectura y Programación de Microcontroladores', precio: 110.00, enlaceSede: 'https://zoom.us/j/1234567890', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
-  4: { titulo: 'Lógica de Programación para Mecatrónica (C++ y Python)', precio: 100.00, enlaceSede: 'https://meet.google.com/abc-defg-hij', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
-  5: { titulo: 'Automatización Industrial y PLCs Multimarca', precio: 150.00, enlaceSede: 'https://zoom.us/j/9876543210', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
-  6: { titulo: 'Visión Artificial y Procesamiento de Imágenes', precio: 140.00, enlaceSede: 'https://zoom.us/j/5556667770', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
-  7: { titulo: 'Diseño y Ruteo de Placas Electrónicas (PCBs)', precio: 115.00, enlaceSede: 'Campus Central - Laboratorio de Electrónica', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
-  8: { titulo: 'Simulación de Sistemas Neumáticos y Electroneumáticos', precio: 105.00, enlaceSede: 'Sede Arequipa - Pabellón B - Lab 2', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
-  9: { titulo: 'Manufactura Aditiva e Impresión 3D', precio: 90.00, enlaceSede: 'Campus Central - Taller Mecánico', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
-  10: { titulo: 'Diseño Mecánico y Modelado CAD 3D', precio: 135.00, enlaceSede: 'https://zoom.us/j/1234567890', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' }
+  1: { titulo: 'Robótica Industrial y Cinemática Aplicada', precio: 120.00, enlaceSede: 'https://zoom.us/j/9876543210', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
+  2: { titulo: 'Diseño Electrónico Avanzado e Instrumentación', precio: 95.00, enlaceSede: 'Sede San Miguel - Av. Federico Gallese N° 370 (Lab Electrónica)', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
+  3: { titulo: 'Arquitectura de Sistemas Embebidos y RTOS', precio: 110.00, enlaceSede: 'https://zoom.us/j/1234567890', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
+  4: { titulo: 'Ingeniería de Software para Mecatrónica (C++ y Python)', precio: 100.00, enlaceSede: 'https://meet.google.com/abc-defg-hij', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
+  5: { titulo: 'Controladores Lógicos Programables (PLC) y SCADA', precio: 150.00, enlaceSede: 'https://zoom.us/j/9876543210', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
+  6: { titulo: 'Machine Learning y Visión Artificial Industrial', precio: 140.00, enlaceSede: 'https://zoom.us/j/5556667770', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
+  7: { titulo: 'Ingeniería de Hardware y Manufactura PCB', precio: 115.00, enlaceSede: 'Sede San Miguel - Av. Federico Gallese N° 370 (Lab Electrónica)', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
+  8: { titulo: 'Control de Potencia Fluida: Neumática e Hidráulica', precio: 105.00, enlaceSede: 'Sede San Miguel - Av. Federico Gallese N° 370 (Lab Neumática)', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
+  9: { titulo: 'Manufactura Aditiva y Polímeros de Ingeniería', precio: 90.00, enlaceSede: 'Sede San Miguel - Av. Federico Gallese N° 370 (Taller Mecánico)', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' },
+  10: { titulo: 'Diseño Mecánico Computacional y Análisis FEA', precio: 135.00, enlaceSede: 'https://zoom.us/j/1234567890', videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4' }
 };
 
 const LIBROS_OFICIALES_SERVIDOR = {

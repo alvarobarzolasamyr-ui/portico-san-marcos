@@ -4,6 +4,95 @@
   max-width: 1360px;
   margin: 0 auto;
   padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* ==================== TIENDA PÚBLICA RESPONSIVA (VISTA 1) ==================== */
+.psm-public-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.psm-public-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.psm-public-brand h1 {
+  margin: 0;
+  font-size: clamp(16px, 2.2vw, 19px);
+  color: #38bdf8;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.psm-public-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.psm-public-hero {
+  text-align: center;
+  padding: 48px 18px 26px;
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.psm-category-strip {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.psm-category-strip button {
+  flex-shrink: 0;
+}
+
+.psm-demo-iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 190px;
+  border: none;
+  border-radius: 8px;
+  background: #000;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.psm-cart-drawer {
+  background: #1e293b;
+  width: 100%;
+  max-width: 410px;
+  height: 100vh;
+  height: 100dvh;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
 }
 
 /* ==================== HERO BANNER ==================== */
@@ -45,30 +134,31 @@
   height: 260px;
   object-fit: cover;
   border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
 /* ==================== CUADRÍCULA DE CURSOS ==================== */
 .courses-grid-focus {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
+  gap: 24px;
 }
 
 .focus-card-item {
   background: #ffffff;
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
   border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-width: 0;
 }
 
 .focus-card-item:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
 }
 
 .card-image-wrapper {
@@ -133,7 +223,35 @@
   background: #1d4ed8;
 }
 
-/* ==================== TABLA RESPONSIVA ==================== */
+/* ==================== BARRA DE FILTROS, PANELES Y TABLAS ==================== */
+.psm-filter-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.psm-filter-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.psm-dark-panel {
+  padding: 28px;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.psm-scroll-hint {
+  display: none;
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
 .table-responsive-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -141,30 +259,121 @@
   background: #ffffff;
   border-radius: 12px;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
-/* ==================== ADAPTACIÓN A CELULARES (< 768px) ==================== */
-@media (max-width: 768px) {
+/* ==================== TOAST & MODALES RESPONSIVOS ==================== */
+.psm-toast-aviso {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  left: auto;
+  max-width: 420px;
+  z-index: 100000;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 16px 35px rgba(2, 6, 23, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.psm-modal-overlay {
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.psm-modal-card {
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+input[type="file"] {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* ==================== ADAPTACIÓN A TABLETS (<= 900px) ==================== */
+@media (max-width: 900px) {
   .dashboard-container {
-    padding: 0 15px;
+    padding: 0 16px;
+  }
+
+  .psm-scroll-hint {
+    display: block;
+  }
+
+  .psm-dark-panel {
+    padding: 20px;
+  }
+}
+
+/* ==================== ADAPTACIÓN A CELULARES (<= 640px) ==================== */
+@media (max-width: 640px) {
+  .dashboard-container {
+    padding: 0 12px;
+  }
+
+  .psm-public-header {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .psm-public-actions {
+    width: 100%;
+  }
+
+  .psm-public-actions button {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  .psm-public-hero {
+    padding: 28px 14px 20px;
+  }
+
+  .psm-category-strip {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 14px 20px;
+  }
+
+  .psm-category-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .psm-cart-drawer {
+    max-width: 100%;
+    padding: 16px;
   }
 
   /* Banner apilado en móvil */
   .focus-hero-banner-main {
     flex-direction: column;
-    padding: 25px 20px 45px 20px;
+    padding: 22px 16px 42px 16px;
     text-align: center;
-    gap: 20px;
+    gap: 18px;
   }
 
   .hero-banner-content h1 {
-    font-size: 22px;
+    font-size: 21px;
     margin-top: 10px;
   }
 
   .hero-stats-badge {
-    margin: 15px auto 0 auto !important;
+    margin: 14px auto 0 auto !important;
   }
 
   .hero-banner-image {
@@ -173,28 +382,101 @@
 
   .hero-banner-image img {
     max-width: 100%;
-    height: 180px;
+    height: 175px;
   }
 
-  /* Controles de filtro en columnas */
-  .filter-bar-responsive {
+  /* Filtros del campus en móvil */
+  .psm-filter-bar {
     flex-direction: column;
-    align-items: stretch !important;
+    align-items: stretch;
   }
 
-  .filter-bar-responsive input {
+  .psm-filter-tabs {
+    width: 100%;
+  }
+
+  .psm-filter-tabs button {
+    flex: 1;
+    padding: 10px 10px !important;
+    font-size: 12px !important;
+    text-align: center;
+  }
+
+  .psm-filter-bar input {
     width: 100% !important;
-    margin-left: 0 !important;
-    box-sizing: border-box;
+    min-width: 0 !important;
   }
 
   /* Grilla de cursos a 1 sola columna amplia */
   .courses-grid-focus {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  /* Modal de sede apilado */
+  .card-body-content {
+    padding: 16px;
+  }
+
+  .psm-dark-panel {
+    padding: 16px 14px;
+    border-radius: 14px !important;
+  }
+
+  .psm-toast-aviso {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    max-width: none;
+  }
+
+  .psm-modal-overlay {
+    padding: 10px !important;
+  }
+
+  .psm-modal-card {
+    padding: 16px !important;
+    border-radius: 12px !important;
+  }
+
+  .psm-chat-msg-bubble {
+    max-width: 88% !important;
+  }
+
+  .psm-chat-input-row {
+    gap: 6px !important;
+  }
+
+  .psm-chat-input-row input {
+    min-width: 0;
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+  }
+
+  .psm-chat-input-row button {
+    padding: 0 14px !important;
+    font-size: 13px !important;
+  }
+
+  .psm-seo-sim-form {
+    flex-direction: column;
+  }
+
+  .psm-seo-sim-form button {
+    padding: 10px 14px !important;
+  }
+
+  .psm-matricula-submit {
+    width: 100%;
+  }
+
   .modal-laboratorio-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==================== CELULARES ULTRA-COMPACTOS (<= 360px) ==================== */
+@media (max-width: 360px) {
+  .psm-card-actions-public {
     grid-template-columns: 1fr !important;
   }
 }
