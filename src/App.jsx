@@ -2140,7 +2140,7 @@ export default function App() {
           ))}
         </div>
 
-        <main style={{ maxWidth: '1260px', width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '0 16px 60px', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(285px, 100%), 1fr))', gap: '24px', flex: 1 }}>
+        <main style={{ maxWidth: '100%', width: '100%', boxSizing: 'border-box', margin: 0, padding: '0 clamp(16px, 2.4vw, 40px) 60px', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(295px, 100%), 1fr))', gap: '24px', flex: 1 }}>
           {cursosTiendaFiltrados.length === 0 ? (
             <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '48px 24px', background: 'rgba(30, 41, 59, 0.65)', border: '1px solid #334155', borderRadius: '16px' }}>
               <h3 style={{ color: '#fff', margin: '0 0 8px 0', fontSize: '18px' }}>No encontramos cursos con ese filtro</h3>
@@ -2198,7 +2198,7 @@ export default function App() {
         </main>
 
         {/* --- INICIO SECCIÓN LIBROS DE EJEMPLO SEGÚN SÍLABO (AÑADIDO SIN BORRAR LO ANTERIOR) --- */}
-        <section style={{ maxWidth: '1260px', width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '32px 16px 60px', borderTop: '1px solid rgba(56, 189, 248, 0.2)' }}>
+        <section style={{ maxWidth: '100%', width: '100%', boxSizing: 'border-box', margin: 0, padding: '32px clamp(16px, 2.4vw, 40px) 60px', borderTop: '1px solid rgba(56, 189, 248, 0.2)' }}>
           <div style={{ marginBottom: '24px', textAlign: 'center' }}>
             <span style={{ display: 'inline-block', background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.3)', color: '#38bdf8', padding: '4px 12px', borderRadius: '99px', fontSize: '11px', fontWeight: 'bold', marginBottom: '8px' }}>
               BIBLIOTECA DIGITAL INTERACTIVA • VISOR FLIPBOOK 3D
@@ -2254,8 +2254,8 @@ export default function App() {
         {/* --- FIN SECCIÓN LIBROS DE EJEMPLO SEGÚN SÍLABO --- */}
 
         {/* PIE DE PÁGINA PÚBLICO CON VISOR INTEGRADO DE SITEMAP Y ROBOTS */}
-        <footer style={{ background: '#091326', borderTop: '1px solid #1e293b', padding: '36px 20px', color: '#94a3b8', fontSize: '13px' }}>
-          <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(250px, 100%), 1fr))', gap: '24px' }}>
+        <footer style={{ background: '#091326', borderTop: '1px solid #1e293b', padding: '36px clamp(16px, 2.4vw, 40px)', color: '#94a3b8', fontSize: '13px', width: '100%', boxSizing: 'border-box' }}>
+          <div style={{ maxWidth: '100%', width: '100%', margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '28px' }}>
             <div>
               <h4 style={{ color: '#38bdf8', margin: '0 0 8px 0', fontSize: '16px' }}>{GBP_DATOS_REALES.nombre}</h4>
               <p style={{ margin: '0 0 10px 0', lineHeight: '1.6' }}>
@@ -2441,7 +2441,7 @@ export default function App() {
           width: 100%;
           background: linear-gradient(90deg, #061539 0%, #091e42 60%, #0f172a 100%);
           color: #fff;
-          padding: 14px 28px;
+          padding: 14px clamp(16px, 2.4vw, 40px);
           display: flex;
           justify-content: space-between;
           align-items: center;
@@ -2485,52 +2485,84 @@ export default function App() {
           font-weight: bold;
           cursor: pointer;
         }
-        /* BANNER PRINCIPAL MÁS GRANDE EN PC CON BOLITAS INDICADORAS */
+        /* BANNER PRINCIPAL A PANTALLA COMPLETA (EDGE-TO-EDGE) EN PC Y MÓVIL */
         .psm-hero-wrapper {
           position: relative;
+          width: 100%;
           background: linear-gradient(125deg, #061539 0%, #0d2b6b 52%, #1d4ed8 100%);
-          border-radius: 22px;
-          padding: 48px 54px 56px 54px;
-          min-height: 395px;
+          border-radius: 0;
+          padding: clamp(36px, 4.8vw, 68px) clamp(24px, 4.5vw, 76px) 72px;
+          min-height: clamp(390px, 48vh, 520px);
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 36px;
+          gap: clamp(24px, 4vw, 64px);
           color: #ffffff;
-          box-shadow: 0 22px 45px rgba(9, 30, 66, 0.24);
-          border: 1px solid rgba(56, 189, 248, 0.25);
+          box-shadow: 0 14px 36px rgba(9, 30, 66, 0.22);
+          border: none;
+          border-bottom: 1px solid rgba(56, 189, 248, 0.28);
           overflow: hidden;
           box-sizing: border-box;
         }
         .psm-hero-text {
-          flex: 1.15;
+          flex: 1.1;
           z-index: 2;
         }
         .psm-hero-title {
-          font-size: clamp(28px, 3.3vw, 44px);
-          line-height: 1.18;
-          margin: 16px 0 18px 0;
+          font-size: clamp(30px, 3.6vw, 52px);
+          line-height: 1.15;
+          margin: 16px 0 20px 0;
           font-weight: 800;
           color: #ffffff;
         }
         .psm-hero-image-box {
-          flex: 0.95;
+          flex: 1;
           display: flex;
           justify-content: flex-end;
           z-index: 2;
         }
         .psm-hero-image-box img {
           width: 100%;
-          max-width: 490px;
-          height: 300px;
+          max-width: 680px;
+          height: clamp(270px, 26vw, 390px);
           object-fit: cover;
           border-radius: 16px;
-          box-shadow: 0 16px 35px rgba(0,0,0,0.45);
-          border: 2px solid rgba(255,255,255,0.18);
+          box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+          border: 2px solid rgba(255,255,255,0.2);
+        }
+        .psm-hero-arrow {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 5;
+          width: 42px;
+          height: 56px;
+          border-radius: 10px;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          background: rgba(15, 23, 42, 0.45);
+          color: #ffffff;
+          font-size: 24px;
+          font-weight: bold;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          backdrop-filter: blur(6px);
+          transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .psm-hero-arrow:hover {
+          background: rgba(56, 189, 248, 0.35);
+          transform: translateY(-50%) scale(1.05);
+        }
+        .psm-hero-arrow.prev {
+          left: 14px;
+        }
+        .psm-hero-arrow.next {
+          right: 14px;
         }
         .psm-hero-dots {
           position: absolute;
-          bottom: 18px;
+          bottom: 20px;
           left: 50%;
           transform: translateX(-50%);
           display: flex;
@@ -2674,14 +2706,17 @@ export default function App() {
         @media (max-width: 1020px) {
           .psm-hero-wrapper {
             flex-direction: column;
-            padding: 28px 22px 54px 22px;
+            padding: 28px 22px 58px 22px;
             min-height: auto;
             text-align: center;
             gap: 22px;
-            border-radius: 16px;
+            border-radius: 0;
+          }
+          .psm-hero-arrow {
+            display: none;
           }
           .psm-hero-title {
-            font-size: clamp(22px, 4.5vw, 30px);
+            font-size: clamp(22px, 4.5vw, 32px);
             margin: 12px 0;
           }
           .psm-hero-stats {
@@ -2692,8 +2727,8 @@ export default function App() {
             justify-content: center;
           }
           .psm-hero-image-box img {
-            height: 235px;
-            max-width: 560px;
+            height: 245px;
+            max-width: 620px;
           }
           .psm-chat-grid {
             grid-template-columns: 1fr;
@@ -2720,11 +2755,11 @@ export default function App() {
             font-size: 13px;
           }
           .psm-hero-wrapper {
-            padding: 22px 16px 50px 16px;
+            padding: 22px 16px 54px 16px;
             gap: 16px;
           }
           .psm-hero-image-box img {
-            height: 175px;
+            height: 185px;
             max-width: 100%;
           }
           .psm-chat-sidebar {
@@ -2787,57 +2822,73 @@ export default function App() {
         </nav>
       </header>
 
-      <main style={{ flex: 1, padding: '26px 0', display: 'flex', flexDirection: 'column', gap: '38px', width: '100%' }}>
+      <main style={{ flex: 1, padding: '0 0 42px 0', display: 'flex', flexDirection: 'column', gap: '36px', width: '100%' }}>
         
         {/* ========================================================================= */}
-        {/* SECCIÓN 1: BANNER PRINCIPAL AMPLIADO CON BOLITAS INTERACTIVAS             */}
+        {/* SECCIÓN 1: BANNER PRINCIPAL A PANTALLA COMPLETA CON CONTROLES             */}
         {/* ========================================================================= */}
-        <div ref={seccionInicioRef} style={{ width: '100%', scrollMarginTop: '90px' }}>
-          <div className="dashboard-container">
-            <div className="psm-hero-wrapper">
-              <div className="psm-hero-text">
-                <span style={{ display: 'inline-block', background: 'rgba(255,255,255,0.14)', color: '#38bdf8', padding: '7px 16px', borderRadius: '99px', fontSize: '12px', fontWeight: 'bold', letterSpacing: '0.4px' }}>
-                  {bannersHero[bannerActual].tag} ({rolUsuario.toUpperCase()})
-                </span>
-                <h1 className="psm-hero-title">
-                  {bannersHero[bannerActual].titulo}<br />
-                  <span style={{ color: '#38bdf8' }}>{bannersHero[bannerActual].subtitulo}</span>
-                </h1>
-                <div className="psm-hero-stats" style={{ marginTop: '20px', display: 'flex', gap: '20px', background: 'rgba(15, 23, 42, 0.45)', border: '1px solid rgba(255,255,255,0.15)', padding: '12px 22px', borderRadius: '12px', backdropFilter: 'blur(10px)', width: 'fit-content' }}>
-                  <div>
-                    <strong style={{ fontSize: '22px', color: '#fff', display: 'block' }}>{bannersHero[bannerActual].statsNum}</strong>
-                    <span style={{ fontSize: '12px', color: '#cbd5e1' }}>{bannersHero[bannerActual].statsTxt}</span>
-                  </div>
+        <div ref={seccionInicioRef} style={{ width: '100%', scrollMarginTop: '72px' }}>
+          <div className="psm-hero-wrapper">
+            <button
+              type="button"
+              className="psm-hero-arrow prev"
+              aria-label="Banner anterior"
+              onClick={() => setBannerActual((prev) => (prev - 1 + bannersHero.length) % bannersHero.length)}
+            >
+              ‹
+            </button>
+
+            <div className="psm-hero-text">
+              <span style={{ display: 'inline-block', background: 'rgba(255,255,255,0.14)', color: '#38bdf8', padding: '7px 16px', borderRadius: '99px', fontSize: '12px', fontWeight: 'bold', letterSpacing: '0.4px' }}>
+                {bannersHero[bannerActual].tag} ({rolUsuario.toUpperCase()})
+              </span>
+              <h1 className="psm-hero-title">
+                {bannersHero[bannerActual].titulo}<br />
+                <span style={{ color: '#38bdf8' }}>{bannersHero[bannerActual].subtitulo}</span>
+              </h1>
+              <div className="psm-hero-stats" style={{ marginTop: '20px', display: 'flex', gap: '20px', background: 'rgba(15, 23, 42, 0.45)', border: '1px solid rgba(255,255,255,0.15)', padding: '12px 22px', borderRadius: '12px', backdropFilter: 'blur(10px)', width: 'fit-content' }}>
+                <div>
+                  <strong style={{ fontSize: '22px', color: '#fff', display: 'block' }}>{bannersHero[bannerActual].statsNum}</strong>
+                  <span style={{ fontSize: '12px', color: '#cbd5e1' }}>{bannersHero[bannerActual].statsTxt}</span>
                 </div>
               </div>
+            </div>
 
-              <div className="psm-hero-image-box">
-                <img
-                  src={bannersHero[bannerActual].img}
-                  alt={bannersHero[bannerActual].titulo}
-                  onError={(e) => {
-                    e.currentTarget.src = 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop';
+            <div className="psm-hero-image-box">
+              <img
+                src={bannersHero[bannerActual].img}
+                alt={bannersHero[bannerActual].titulo}
+                onError={(e) => {
+                  e.currentTarget.src = 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop';
+                }}
+              />
+            </div>
+
+            <button
+              type="button"
+              className="psm-hero-arrow next"
+              aria-label="Banner siguiente"
+              onClick={() => setBannerActual((prev) => (prev + 1) % bannersHero.length)}
+            >
+              ›
+            </button>
+
+            {/* BOLITAS INDICADORAS PARA CAMBIAR ENTRE LOS DISTINTOS TÍTULOS DEL BANNER */}
+            <div className="psm-hero-dots">
+              {bannersHero.map((b, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`Ver banner ${idx + 1}`}
+                  onClick={() => setBannerActual(idx)}
+                  className="psm-hero-dot"
+                  style={{
+                    width: bannerActual === idx ? '30px' : '11px',
+                    background: bannerActual === idx ? '#38bdf8' : 'rgba(255,255,255,0.45)',
+                    boxShadow: bannerActual === idx ? '0 0 10px rgba(56, 189, 248, 0.8)' : 'none'
                   }}
                 />
-              </div>
-
-              {/* BOLITAS INDICADORAS PARA CAMBIAR ENTRE LOS DISTINTOS TÍTULOS DEL BANNER */}
-              <div className="psm-hero-dots">
-                {bannersHero.map((b, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    aria-label={`Ver banner ${idx + 1}`}
-                    onClick={() => setBannerActual(idx)}
-                    className="psm-hero-dot"
-                    style={{
-                      width: bannerActual === idx ? '30px' : '11px',
-                      background: bannerActual === idx ? '#38bdf8' : 'rgba(255,255,255,0.45)',
-                      boxShadow: bannerActual === idx ? '0 0 10px rgba(56, 189, 248, 0.8)' : 'none'
-                    }}
-                  />
-                ))}
-              </div>
+              ))}
             </div>
           </div>
         </div>
