@@ -2778,7 +2778,7 @@ export default function App() {
             <span style={{ background: 'linear-gradient(135deg, #2563eb, #38bdf8)', color: '#fff', fontWeight: '900', padding: '5px 9px', borderRadius: '8px', fontSize: '13px' }}>PSM</span>
             <div>
               <h2 style={{ margin: 0, fontSize: '18px', color: '#38bdf8', fontWeight: 'bold', whiteSpace: 'nowrap' }}>Pórtico San Marcos</h2>
-              <span style={{ fontSize: '11px', color: '#94a3b8', whiteSpace: 'nowrap', display: 'block' }}>Aula Virtual & Biblioteca 3D</span>
+              <span style={{ fontSize: '11px', color: '#94a3b8', whiteSpace: 'nowrap', display: 'block' }}>Aula Virtual y Biblioteca 3D</span>
             </div>
           </div>
 
